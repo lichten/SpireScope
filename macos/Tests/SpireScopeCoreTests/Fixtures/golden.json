@@ -930,7 +930,7 @@
       "cost": "1",
       "upgradedCost": "",
       "type": "Power",
-      "rarity": "Uncommon",
+      "rarity": "Rare",
       "character": "Fool",
       "blockGiver": false,
       "drawRelated": false,
@@ -964,9 +964,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "At the start of your turn, gain 4 Aim.",
-      "descResolvedJa": "ターン開始時、弓力4を得る。",
-      "descResolvedEnUpgraded": "At the start of your turn, gain 4 Aim."
+      "descResolvedEn": "At the start of your turn, gain 6 Aim.",
+      "descResolvedJa": "ターン開始時、弓力6を得る。",
+      "descResolvedEnUpgraded": "At the start of your turn, gain 6 Aim."
     },
     "CARD.ARMAMENTS": {
       "nameEn": "Armaments",
@@ -1015,7 +1015,7 @@
     "CARD.ARROW_STAB": {
       "nameEn": "Arrow Stab",
       "nameJa": "矢の一突き",
-      "cost": "1",
+      "cost": "2",
       "upgradedCost": "",
       "type": "Attack",
       "rarity": "Common",
@@ -1052,9 +1052,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(11) damage.\nIf you have an Arrow, put a card that can Shoot from your Discard Pile into your Hand.",
-      "descResolvedJa": "8(11)ダメージを与える。\n矢を所持している場合、矢を放つカードを1枚捨て札から手札に加える。",
-      "descResolvedEnUpgraded": "Deal 11 damage.\nIf you have an Arrow, put a card that can Shoot from your Discard Pile into your Hand."
+      "descResolvedEn": "Deal 8(10) damage.\nGain 6 Aim.",
+      "descResolvedJa": "8(10)ダメージを与える。\n弓力6を得る",
+      "descResolvedEnUpgraded": "Deal 10 damage.\nGain 6 Aim."
     },
     "CARD.ARSENAL": {
       "nameEn": "Arsenal",
@@ -3032,9 +3032,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": true,
-      "descResolvedEn": "Gain 10 Stretch.\nAt the start of your next turn, return this to your Hand.",
-      "descResolvedJa": "ストレッチ10を得る。\n次のターンの開始時、このカードを手札に戻す。",
-      "descResolvedEnUpgraded": "Gain 10 Stretch.\nAt the start of your next turn, return this to your Hand."
+      "descResolvedEn": "Gain 8 Stretch.\nAt the start of your next turn, return this to your Hand.",
+      "descResolvedJa": "ストレッチ8を得る。\n次のターンの開始時、このカードを手札に戻す。",
+      "descResolvedEnUpgraded": "Gain 8 Stretch.\nAt the start of your next turn, return this to your Hand."
     },
     "CARD.BOUNCING_FLASK": {
       "nameEn": "Bouncing Flask",
@@ -4704,9 +4704,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 8(10) Block.\nGain 3 Thorns this turn.",
-      "descResolvedJa": "8(10)ブロックを得る。\nこのターン、トゲ3を得る。",
-      "descResolvedEnUpgraded": "Gain 10 Block.\nGain 3 Thorns this turn."
+      "descResolvedEn": "Gain 8(10) Block.\nGain 2 Thorns this turn.",
+      "descResolvedJa": "8(10)ブロックを得る。\nこのターン、トゲ2を得る。",
+      "descResolvedEnUpgraded": "Gain 10 Block.\nGain 2 Thorns this turn."
     },
     "CARD.CHO_CHORUS": {
       "nameEn": "Cho Chorus",
@@ -4748,9 +4748,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 8(11) Block.\nPlay ALL “Wah” and “Ki” cards in your Hand.",
-      "descResolvedJa": "8(11)ブロックを得る。\n手札にある「ワー」「キ」のカードをすべてプレイする。",
-      "descResolvedEnUpgraded": "Gain 11 Block.\nPlay ALL “Wah” and “Ki” cards in your Hand."
+      "descResolvedEn": "Gain 8(12) Block.\nPlay ALL “Wah” and “Ki” cards in your Hand.",
+      "descResolvedJa": "8(12)ブロックを得る。\n手札にある「ワー」「キ」のカードをすべてプレイする。",
+      "descResolvedEnUpgraded": "Gain 12 Block.\nPlay ALL “Wah” and “Ki” cards in your Hand."
     },
     "CARD.CHO_FIRM": {
       "nameEn": "Cho Firm",
@@ -4924,9 +4924,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 8(11) Block.\n Gain 3 Aim.",
-      "descResolvedJa": "8(11)ブロックを得る。\n弓力3を得る。",
-      "descResolvedEnUpgraded": "Gain 11 Block.\n Gain 3 Aim."
+      "descResolvedEn": "Gain 8(10) Block.\n Gain 3 Aim.",
+      "descResolvedJa": "8(10)ブロックを得る。\n弓力3を得る。",
+      "descResolvedEnUpgraded": "Gain 10 Block.\n Gain 3 Aim."
     },
     "CARD.CINDER": {
       "nameEn": "Cinder",
@@ -6948,9 +6948,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Apply 75(99) Doom.",
-      "descResolvedJa": "破滅75(99)を付与する。",
-      "descResolvedEnUpgraded": "Apply 99 Doom."
+      "descResolvedEn": "Apply 66(81) Doom.",
+      "descResolvedJa": "破滅66(81)を付与する。",
+      "descResolvedEnUpgraded": "Apply 81 Doom."
     },
     "CARD.DEATHBRINGER": {
       "nameEn": "Deathbringer",
@@ -9369,12 +9369,12 @@
       "foolSadness": false,
       "foolStretch": false,
       "descResolvedEn": "Reduce the cost of ALL cards in your Hand to 1 this turn.",
-      "descResolvedJa": "このターン、手札のすべてのカードのコストを1にする。",
+      "descResolvedJa": "このターン、手札のすべてのカードのコストを1まで減らす。",
       "descResolvedEnUpgraded": "Reduce the cost of ALL cards in your Hand to 1 this combat."
     },
     "CARD.ENNUI": {
       "nameEn": "Ennui",
-      "nameJa": "倦怠感",
+      "nameJa": "物憂げ",
       "cost": "1",
       "upgradedCost": "",
       "type": "Power",
@@ -9500,9 +9500,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "The next {:diff() cards} played by other players are free to play.",
-      "descResolvedJa": "他のプレイヤーが次にプレイする4枚のカードは、コストを支払わずにプレイできる。",
-      "descResolvedEnUpgraded": "The next {:diff() cards} played by other players are free to play."
+      "descResolvedEn": "The next {:diff() cards} played by other players cost 0 Energy .",
+      "descResolvedJa": "他のプレイヤーが次にプレイする4枚のカードのコストが0 エナジー になる。",
+      "descResolvedEnUpgraded": "The next {:diff() cards} played by other players cost 0 Energy ."
     },
     "CARD.ENTHRALLED": {
       "nameEn": "Enthralled",
@@ -10038,7 +10038,7 @@
       "cost": "1",
       "upgradedCost": "",
       "type": "Power",
-      "rarity": "Rare",
+      "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
       "drawRelated": false,
@@ -10072,9 +10072,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever you Impale an enemy, deal 6 damage to ALL enemies.",
-      "descResolvedJa": "敵を刺矢にするたび、\nすべての敵に6ダメージを与える。",
-      "descResolvedEnUpgraded": "Whenever you Impale an enemy, deal 6 damage to ALL enemies."
+      "descResolvedEn": "Whenever you Impale an enemy, deal 8 damage to ALL enemies.",
+      "descResolvedJa": "敵を刺矢にするたび、\nすべての敵に8ダメージを与える。",
+      "descResolvedEnUpgraded": "Whenever you Impale an enemy, deal 8 damage to ALL enemies."
     },
     "CARD.EXPOSE": {
       "nameEn": "Expose",
@@ -11178,8 +11178,8 @@
     },
     "CARD.FLORESCENCE": {
       "nameEn": "Florescence",
-      "nameJa": "百花繚乱",
-      "cost": "0",
+      "nameJa": "開花",
+      "cost": "1",
       "upgradedCost": "",
       "type": "Skill",
       "rarity": "Rare",
@@ -11194,7 +11194,7 @@
       "necroDoom": false,
       "necroSummon": false,
       "ironcladStrength": false,
-      "ironcladExhaust": true,
+      "ironcladExhaust": false,
       "ironcladStrike": false,
       "silentPoison": false,
       "silentShiv": false,
@@ -11203,22 +11203,22 @@
       "defectZeroEnergy": false,
       "regentForge": false,
       "regentBlade": false,
-      "regentCreate": false,
+      "regentCreate": true,
       "regentStarGain": false,
       "regentStarSpend": false,
-      "exhaustKeyword": true,
-      "exhaustKeywordUpgraded": true,
+      "exhaustKeyword": false,
+      "exhaustKeywordUpgraded": false,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
-      "exhaustAction": true,
+      "exhaustAction": false,
       "foolShoot": true,
       "foolImpale": false,
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Exhaust ALL of your cards that Shoot and create The Shot.",
-      "descResolvedJa": "矢を放つカードをすべて廃棄し、ザ・ショットを作成する。",
-      "descResolvedEnUpgraded": "Exhaust ALL of your cards that Shoot and create The Shot+."
+      "descResolvedEn": "Choose a card in your Hand to Transform into The Shot.",
+      "descResolvedJa": "手札のカードを1枚選び、ザ・ショットに変化させる。",
+      "descResolvedEnUpgraded": "Choose a card in your Hand to Transform into The Shot+."
     },
     "CARD.FOCUSED_STRIKE": {
       "nameEn": "Focused Strike",
@@ -12636,7 +12636,7 @@
       "type": "Skill",
       "rarity": "Uncommon",
       "character": "Fool",
-      "blockGiver": false,
+      "blockGiver": true,
       "drawRelated": false,
       "allEnemiesAttack": false,
       "weak": false,
@@ -12646,7 +12646,7 @@
       "necroDoom": false,
       "necroSummon": false,
       "ironcladStrength": false,
-      "ironcladExhaust": true,
+      "ironcladExhaust": false,
       "ironcladStrike": false,
       "silentPoison": false,
       "silentShiv": false,
@@ -12655,22 +12655,22 @@
       "defectZeroEnergy": false,
       "regentForge": false,
       "regentBlade": false,
-      "regentCreate": false,
+      "regentCreate": true,
       "regentStarGain": false,
       "regentStarSpend": false,
       "exhaustKeyword": false,
       "exhaustKeywordUpgraded": false,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
-      "exhaustAction": true,
+      "exhaustAction": false,
       "foolShoot": false,
       "foolImpale": false,
       "foolMelody": false,
       "foolSadness": true,
-      "foolStretch": true,
-      "descResolvedEn": "Exhaust ALL Sadness in your Hand.\nGain 4(6) Stretch for each card Exhausted.",
-      "descResolvedJa": "手札にある悲しみをすべて廃棄する。\n廃棄したカード1枚につき、ストレッチ4(6)を得る。",
-      "descResolvedEnUpgraded": "Exhaust ALL Sadness in your Hand.\nGain 6 Stretch for each card Exhausted."
+      "foolStretch": false,
+      "descResolvedEn": "Gain 8(11) Block.\nTransform 1 random Sadness in your Hand into a copy of this card.",
+      "descResolvedJa": "8(11)ブロックを得る。\n手札のランダムな悲しみ1枚を、このカードのコピーに変化させる。",
+      "descResolvedEnUpgraded": "Gain 11 Block.\nTransform 1 random Sadness in your Hand into a copy of this card."
     },
     "CARD.GUARDS": {
       "nameEn": "GUARDS!!!",
@@ -13108,9 +13108,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 5(7) Block for each Melody you have.",
-      "descResolvedJa": "奏でた旋律1つにつき、5(7)ブロックを得る。",
-      "descResolvedEnUpgraded": "Gain 7 Block for each Melody you have."
+      "descResolvedEn": "Gain 8 Block.\nGain 4(6) additional Block for each Melody you have.",
+      "descResolvedJa": "8ブロックを得る。\n奏でた旋律1つにつき、追加で4(6)ブロックを得る。",
+      "descResolvedEnUpgraded": "Gain 8 Block.\nGain 6 additional Block for each Melody you have."
     },
     "CARD.HAUNT": {
       "nameEn": "Haunt",
@@ -13338,7 +13338,7 @@
       "cost": "2",
       "upgradedCost": "",
       "type": "Attack",
-      "rarity": "Common",
+      "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
       "drawRelated": false,
@@ -13372,9 +13372,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 40(45) damage.\nAim affects this card {:diff() time|[] times}.",
-      "descResolvedJa": "矢を放ち、40(45)ダメージを与える。\nこのカードには弓力の\n効果が[AimMultiplier]回適用される。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 45 damage.\nAim affects this card {:diff() time|[] times}."
+      "descResolvedEn": "Shoot an Arrow to deal 40 damage.\nAim affects this card {:diff() time|[] times}.",
+      "descResolvedJa": "矢を放ち、40ダメージを与える。\nこのカードには弓力の\n効果が[AimMultiplier]回適用される。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 40 damage.\nAim affects this card {:diff() time|[] times}."
     },
     "CARD.HEGEMONY": {
       "nameEn": "Hegemony",
@@ -14032,9 +14032,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Arrows deal 50% additional damage.",
-      "descResolvedJa": "矢が与えるダメージが50%増加する。",
-      "descResolvedEnUpgraded": "Arrows deal 50% additional damage."
+      "descResolvedEn": "Arrows deal double damage.",
+      "descResolvedJa": "矢が与えるダメージが2倍になる。",
+      "descResolvedEnUpgraded": "Arrows deal double damage."
     },
     "CARD.HOTFIX": {
       "nameEn": "Hotfix",
@@ -15484,9 +15484,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Next turn, gain 5.\nIf you have a Wah Melody or Cho Melody, Retain your Hand this turn.",
-      "descResolvedJa": "次のターン、5を得る。\nワーの旋律かチョの旋律を奏でていた場合、このターン、\n手札をすべて保留する。",
-      "descResolvedEnUpgraded": "Next turn, gain 5.\nIf you have a Wah Melody or Cho Melody, Retain your Hand this turn."
+      "descResolvedEn": "Next turn, gain 4.\nIf you have a Wah Melody or Cho Melody, Retain your Hand this turn.",
+      "descResolvedJa": "次のターン、4を得る。\nワーの旋律かチョの旋律を奏でていた場合、このターン、\n手札をすべて保留する。",
+      "descResolvedEnUpgraded": "Next turn, gain 4.\nIf you have a Wah Melody or Cho Melody, Retain your Hand this turn."
     },
     "CARD.KI_VERSE": {
       "nameEn": "Ki Verse",
@@ -15528,9 +15528,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "The next} “Wah”, “Cho”, or “Ki” card you play this turn is played an additional time.",
-      "descResolvedJa": "このターン、次にプレイする「ワー」「チョ」「キ」のカード[KiVersePower]枚は、追加で1回プレイされる。",
-      "descResolvedEnUpgraded": "The next} “Wah”, “Cho”, or “Ki” card you play this turn is played an additional time."
+      "descResolvedEn": "The next} “Wah” or “Cho” card you play this turn is played an additional time.",
+      "descResolvedJa": "このターン、次にプレイする「ワー」か「チョ」のカード[KiVersePower]枚は、追加で1回プレイされる。",
+      "descResolvedEnUpgraded": "The next} “Wah” or “Cho” card you play this turn is played an additional time."
     },
     "CARD.KI_WHIP": {
       "nameEn": "Ki Whip",
@@ -16283,7 +16283,7 @@
     "CARD.LULLABY": {
       "nameEn": "Lullaby",
       "nameJa": "子守歌",
-      "cost": "0",
+      "cost": "1",
       "upgradedCost": "",
       "type": "Power",
       "rarity": "Rare",
@@ -16320,9 +16320,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "When you gain every Melody, gain 20 Block.",
-      "descResolvedJa": "すべての旋律を奏でると、20ブロックを得る。",
-      "descResolvedEnUpgraded": "When you gain every Melody, gain 20 Block."
+      "descResolvedEn": "When you gain every Melody, gain 12 Block.",
+      "descResolvedJa": "すべての旋律を奏でると、12ブロックを得る。",
+      "descResolvedEnUpgraded": "When you gain every Melody, gain 12 Block."
     },
     "CARD.LUMINESCE": {
       "nameEn": "Luminesce",
@@ -16900,7 +16900,7 @@
       "nameEn": "Melodic Shot",
       "nameJa": "メロディーショット",
       "cost": "1",
-      "upgradedCost": "0",
+      "upgradedCost": "",
       "type": "Attack",
       "rarity": "Rare",
       "character": "Fool",
@@ -16936,9 +16936,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 40 damage.\nHits an additional time for each Melody you have.",
-      "descResolvedJa": "矢を放ち、40ダメージを与える。\n奏でた旋律1つにつき、追加で1回攻撃する。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 40 damage.\nHits an additional time for each Melody you have."
+      "descResolvedEn": "Shoot an Arrow to deal 40(42) damage.\nHits an additional time for each Melody you have.",
+      "descResolvedJa": "矢を放ち、40(42)ダメージを与える。\n奏でた旋律1つにつき、追加で1回攻撃する。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 42 damage.\nHits an additional time for each Melody you have."
     },
     "CARD.MEMENTO_MORI": {
       "nameEn": "Memento Mori",
@@ -17914,7 +17914,7 @@
       "cost": "2",
       "upgradedCost": "1",
       "type": "Power",
-      "rarity": "Uncommon",
+      "rarity": "Rare",
       "character": "Fool",
       "blockGiver": false,
       "drawRelated": true,
@@ -18116,7 +18116,7 @@
       "regentStarSpend": false,
       "exhaustKeyword": false,
       "exhaustKeywordUpgraded": false,
-      "etherealKeyword": false,
+      "etherealKeyword": true,
       "etherealKeywordUpgraded": false,
       "exhaustAction": false,
       "foolShoot": false,
@@ -18126,7 +18126,7 @@
       "foolStretch": false,
       "descResolvedEn": "At the start of your turn, add a random Tarot card into your Hand.",
       "descResolvedJa": "ターン開始時、ランダムなタロットカードを1枚手札に加える。",
-      "descResolvedEnUpgraded": "At the start of your turn, add a random Upgraded Tarot card into your Hand."
+      "descResolvedEnUpgraded": "At the start of your turn, add a random Tarot card into your Hand."
     },
     "CARD.MY_SHINIES": {
       "nameEn": "My Shinies",
@@ -18168,9 +18168,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8 damage for every 20(10) Gold you have.",
-      "descResolvedJa": "所持ゴールド20(10)ごとに、8ダメージを与える。",
-      "descResolvedEnUpgraded": "Deal 8 damage for every 10 Gold you have."
+      "descResolvedEn": "Deal 8 damage. Hits an additional time for every 25 Gold you have.",
+      "descResolvedJa": "8ダメージを与える。所持ゴールド25ごとに、追加で1回攻撃する。",
+      "descResolvedEnUpgraded": "Deal 8 damage. Hits an additional time for every 25 Gold you have."
     },
     "CARD.NAIL": {
       "nameEn": "Nail",
@@ -18212,9 +18212,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "If the enemy is Impaled, Deal 8(13) damage and apply [Power] Weak and Vulnerable.",
+      "descResolvedEn": "If the enemy is Impaled, deal 8(13) damage and apply [Power] Weak and Vulnerable.",
       "descResolvedJa": "敵が刺矢状態の場合、8(13)ダメージを与え、脱力[Power]と弱体[Power]を付与する。",
-      "descResolvedEnUpgraded": "If the enemy is Impaled, Deal 13 damage and apply [Power] Weak and Vulnerable."
+      "descResolvedEnUpgraded": "If the enemy is Impaled, deal 13 damage and apply [Power] Weak and Vulnerable."
     },
     "CARD.NECRO_MASTERY": {
       "nameEn": "Necro Mastery",
@@ -19051,6 +19051,50 @@
       "descResolvedEn": "This turn, your next [Attacks] Attacks are|Attack is} played an extra time.",
       "descResolvedJa": "このターン、次にプレイする[Attacks]枚のアタック|アタック}をもう1回プレイする。",
       "descResolvedEnUpgraded": "This turn, your next [Attacks] Attacks are|Attack is} played an extra time."
+    },
+    "CARD.OPTIMISM": {
+      "nameEn": "Optimism",
+      "nameJa": "楽観主義",
+      "cost": "1",
+      "upgradedCost": "",
+      "type": "Skill",
+      "rarity": "Rare",
+      "character": "Fool",
+      "blockGiver": false,
+      "drawRelated": true,
+      "allEnemiesAttack": false,
+      "weak": false,
+      "vulnerable": false,
+      "necroOsty": false,
+      "necroSoul": false,
+      "necroDoom": false,
+      "necroSummon": false,
+      "ironcladStrength": false,
+      "ironcladExhaust": true,
+      "ironcladStrike": false,
+      "silentPoison": false,
+      "silentShiv": false,
+      "defectChannel": false,
+      "defectFocus": false,
+      "defectZeroEnergy": false,
+      "regentForge": false,
+      "regentBlade": false,
+      "regentCreate": false,
+      "regentStarGain": false,
+      "regentStarSpend": false,
+      "exhaustKeyword": true,
+      "exhaustKeywordUpgraded": false,
+      "etherealKeyword": false,
+      "etherealKeywordUpgraded": false,
+      "exhaustAction": true,
+      "foolShoot": false,
+      "foolImpale": false,
+      "foolMelody": false,
+      "foolSadness": true,
+      "foolStretch": false,
+      "descResolvedEn": "Exhaust ALL Sadness in your Hand.\nDraw 1 card for each card Exhausted.",
+      "descResolvedJa": "手札の悲しみをすべて廃棄する。\n廃棄したカード1枚につき、カードを1枚引く。",
+      "descResolvedEnUpgraded": "Exhaust ALL Sadness in your Hand.\nDraw 1 card for each card Exhausted."
     },
     "CARD.ORBIT": {
       "nameEn": "Orbit",
@@ -20852,9 +20896,9 @@
       "foolMelody": false,
       "foolSadness": true,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(12) damage.\nTransform 1 random Sadness in your Hand into Joy.",
-      "descResolvedJa": "8(12)ダメージを与える。\n手札のランダムな悲しみ1枚を喜びに変化させる。",
-      "descResolvedEnUpgraded": "Deal 12 damage.\nTransform 1 random Sadness in your Hand into Joy."
+      "descResolvedEn": "Deal 8(10) damage.\nTransform 1 random Sadness in your Hand into Joy.",
+      "descResolvedJa": "8(10)ダメージを与える。\n手札のランダムな悲しみ1枚を喜びに変化させる。",
+      "descResolvedEnUpgraded": "Deal 10 damage.\nTransform 1 random Sadness in your Hand into Joy."
     },
     "CARD.PURITY": {
       "nameEn": "Purity",
@@ -21160,9 +21204,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "This turn, your next Shot deals double damage but the Arrow is destroyed.",
-      "descResolvedJa": "このターン、次のショットが与えるダメージが2倍になるが、矢は破壊される。",
-      "descResolvedEnUpgraded": "This turn, your next Shot deals triple damage but the Arrow is destroyed."
+      "descResolvedEn": "This turn, your next Shot deals double damage.",
+      "descResolvedJa": "このターン、次のショットが与えるダメージが2倍になる。",
+      "descResolvedEnUpgraded": "This turn, your next Shot deals triple damage."
     },
     "CARD.QUIVER": {
       "nameEn": "Quiver",
@@ -21170,7 +21214,7 @@
       "cost": "1",
       "upgradedCost": "",
       "type": "Power",
-      "rarity": "Rare",
+      "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
       "drawRelated": false,
@@ -21471,50 +21515,6 @@
       "descResolvedEn": "Deal 8 damage.\nIncrease this card's damage by [Increase] this combat.",
       "descResolvedJa": "8ダメージを与える。\nこの戦闘中、このカードのダメージが[Increase]増加する。",
       "descResolvedEnUpgraded": "Deal 8 damage.\nIncrease this card's damage by [Increase] this combat."
-    },
-    "CARD.RAPID_SHOT": {
-      "nameEn": "Rapid Shot",
-      "nameJa": "ラピッドショット",
-      "cost": "1",
-      "upgradedCost": "",
-      "type": "Attack",
-      "rarity": "Uncommon",
-      "character": "Fool",
-      "blockGiver": false,
-      "drawRelated": false,
-      "allEnemiesAttack": false,
-      "weak": false,
-      "vulnerable": false,
-      "necroOsty": false,
-      "necroSoul": false,
-      "necroDoom": false,
-      "necroSummon": false,
-      "ironcladStrength": false,
-      "ironcladExhaust": false,
-      "ironcladStrike": false,
-      "silentPoison": false,
-      "silentShiv": false,
-      "defectChannel": false,
-      "defectFocus": false,
-      "defectZeroEnergy": false,
-      "regentForge": false,
-      "regentBlade": false,
-      "regentCreate": false,
-      "regentStarGain": false,
-      "regentStarSpend": false,
-      "exhaustKeyword": false,
-      "exhaustKeywordUpgraded": false,
-      "etherealKeyword": false,
-      "etherealKeywordUpgraded": false,
-      "exhaustAction": false,
-      "foolShoot": true,
-      "foolImpale": false,
-      "foolMelody": false,
-      "foolSadness": false,
-      "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 40 damage 3 times.",
-      "descResolvedJa": "矢を放ち、40ダメージを3回与える。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 40 damage 3 times."
     },
     "CARD.RATTLE": {
       "nameEn": "Rattle",
@@ -21827,8 +21827,8 @@
     "CARD.RECALL": {
       "nameEn": "Recall",
       "nameJa": "リコール",
-      "cost": "1",
-      "upgradedCost": "0",
+      "cost": "0",
+      "upgradedCost": "",
       "type": "Skill",
       "rarity": "Common",
       "character": "Fool",
@@ -21854,7 +21854,7 @@
       "regentCreate": false,
       "regentStarGain": false,
       "regentStarSpend": false,
-      "exhaustKeyword": false,
+      "exhaustKeyword": true,
       "exhaustKeywordUpgraded": false,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
@@ -21864,9 +21864,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "If the enemy is Impaled, Dislodge and put a card from your Discard Pile on top of your Draw Pile.",
-      "descResolvedJa": "敵が刺矢状態の場合、\n矢を引き抜き、捨て札のカードを1枚山札の一番上に置く。",
-      "descResolvedEnUpgraded": "If the enemy is Impaled, Dislodge and put a card from your Discard Pile on top of your Draw Pile."
+      "descResolvedEn": "If the enemy is Impaled, Dislodge.",
+      "descResolvedJa": "敵が刺矢状態の場合、矢を引き抜く。",
+      "descResolvedEnUpgraded": "If the enemy is Impaled, Dislodge."
     },
     "CARD.REFINE_BLADE": {
       "nameEn": "Refine Blade",
@@ -22216,9 +22216,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 40(45) damage X times.",
-      "descResolvedJa": "矢を放ち、40(45)ダメージをX回与える。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 45 damage X times."
+      "descResolvedEn": "Shoot an Arrow to deal 40(43) damage X times.",
+      "descResolvedJa": "矢を放ち、40(43)ダメージをX回与える。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 43 damage X times."
     },
     "CARD.RESONANCE": {
       "nameEn": "Resonance",
@@ -23536,9 +23536,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Impaled enemies take 25% more damage from your Attacks.",
-      "descResolvedJa": "刺矢状態の敵は、あなたのアタックから受けるダメージが25%増加する。",
-      "descResolvedEnUpgraded": "Impaled enemies take 25% more damage from your Attacks."
+      "descResolvedEn": "Impaled enemies take 50% more damage from your Attacks.",
+      "descResolvedJa": "刺矢状態の敵は、あなたのアタックから受けるダメージが50%増加する。",
+      "descResolvedEnUpgraded": "Impaled enemies take 50% more damage from your Attacks."
     },
     "CARD.SETUP_STRIKE": {
       "nameEn": "Setup Strike",
@@ -24073,7 +24073,7 @@
       "nameJa": "かっこつけ",
       "cost": "5",
       "upgradedCost": "",
-      "type": "Attack",
+      "type": "None",
       "rarity": "Common",
       "character": "Fool",
       "blockGiver": false,
@@ -24336,7 +24336,7 @@
       "nameEn": "Simpleton",
       "nameJa": "能天気",
       "cost": "2",
-      "upgradedCost": "1",
+      "upgradedCost": "",
       "type": "Power",
       "rarity": "Rare",
       "character": "Fool",
@@ -24730,7 +24730,7 @@
     },
     "CARD.SNAKEBITE": {
       "nameEn": "Snakebite",
-      "nameJa": "蛇の噛みつき",
+      "nameJa": "蛇の咬みつき",
       "cost": "2",
       "upgradedCost": "",
       "type": "Skill",
@@ -24944,9 +24944,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever you gain a Cho Melody, gain 5 Block.",
-      "descResolvedJa": "チョの旋律を奏でるたび、5ブロックを得る。",
-      "descResolvedEnUpgraded": "Whenever you gain a Cho Melody, gain 5 Block."
+      "descResolvedEn": "Whenever you gain a Cho Melody, gain 4 Block.",
+      "descResolvedJa": "チョの旋律を奏でるたび、4ブロックを得る。",
+      "descResolvedEnUpgraded": "Whenever you gain a Cho Melody, gain 4 Block."
     },
     "CARD.SOOT": {
       "nameEn": "Soot",
@@ -25032,9 +25032,9 @@
       "foolMelody": false,
       "foolSadness": true,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(12) damage.\nAdd 2 Sadness into your Hand.",
-      "descResolvedJa": "8(12)ダメージを与える。\n悲しみを2枚手札に加える。",
-      "descResolvedEnUpgraded": "Deal 12 damage.\nAdd 2 Sadness into your Hand."
+      "descResolvedEn": "Deal 8(12) damage.\nAdd 1 Sadness into your Hand.",
+      "descResolvedJa": "Deal 8(12) damage.\nAdd 1 Sadness into your Hand.",
+      "descResolvedEnUpgraded": "Deal 12 damage.\nAdd 1 Sadness into your Hand."
     },
     "CARD.SOUL": {
       "nameEn": "Soul",
@@ -27760,9 +27760,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 7(9).",
-      "descResolvedJa": "7(9)を得る。",
-      "descResolvedEnUpgraded": "Gain 9."
+      "descResolvedEn": "Gain 3.",
+      "descResolvedJa": "3を得る。",
+      "descResolvedEnUpgraded": "Gain 3."
     },
     "CARD.THE_EMPRESS": {
       "nameEn": "The Empress",
@@ -27980,9 +27980,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Discard a card.\nDraw 2 cards.\nDiscarded Curses are Exhausted.",
-      "descResolvedJa": "カードを1枚捨てる。\nカードを2枚引く。\n捨てた呪いは廃棄される。",
-      "descResolvedEnUpgraded": "Discard a card.\nDraw 2 cards.\nDiscarded Curses are Exhausted."
+      "descResolvedEn": "Discard a card.\nDraw 3 cards.\nDiscarded Curses are Exhausted.",
+      "descResolvedJa": "カードを1枚捨てる。\nカードを3枚引く。\n捨てた呪いは廃棄される。",
+      "descResolvedEnUpgraded": "Discard a card.\nDraw 3 cards.\nDiscarded Curses are Exhausted."
     },
     "CARD.THE_HIEROPHANT": {
       "nameEn": "The Hierophant",
@@ -28024,9 +28024,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Add 3 random Colorless cards into your Hand.\nThey cost 1 less Energy this turn.",
-      "descResolvedJa": "ランダムな無色のカードを3枚手札に加える。\nこのターン、それらのコストが1 エナジー 減少する。",
-      "descResolvedEnUpgraded": "Add 3 random Colorless cards into your Hand.\nThey cost 1 less Energy this turn."
+      "descResolvedEn": "Add 3 random Colorless cards into your Hand.",
+      "descResolvedJa": "ランダムな無色のカードを3枚手札に加える。",
+      "descResolvedEnUpgraded": "Add 3 random Colorless cards into your Hand."
     },
     "CARD.THE_HIGH_PRIESTESS": {
       "nameEn": "The High Priestess",
@@ -28339,7 +28339,7 @@
     "CARD.THE_SHOT": {
       "nameEn": "The Shot",
       "nameJa": "ザ・ショット",
-      "cost": "1",
+      "cost": "0",
       "upgradedCost": "",
       "type": "Attack",
       "rarity": "Ancient",
@@ -28354,7 +28354,7 @@
       "necroDoom": false,
       "necroSummon": false,
       "ironcladStrength": false,
-      "ironcladExhaust": true,
+      "ironcladExhaust": false,
       "ironcladStrike": false,
       "silentPoison": false,
       "silentShiv": false,
@@ -28366,8 +28366,8 @@
       "regentCreate": false,
       "regentStarGain": false,
       "regentStarSpend": false,
-      "exhaustKeyword": false,
-      "exhaustKeywordUpgraded": false,
+      "exhaustKeyword": true,
+      "exhaustKeywordUpgraded": true,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
       "exhaustAction": false,
@@ -28376,9 +28376,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 10(13) damage for each card Exhausted by Florescence.",
-      "descResolvedJa": "矢を放ち、百花繚乱によって廃棄されたカード1枚につき10(13)ダメージを与える。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 13 damage for each card Exhausted by Florescence."
+      "descResolvedEn": "Shoot an Arrow to deal 40(45) damage.",
+      "descResolvedJa": "矢を放ち、40(45)ダメージを与える。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 45 damage."
     },
     "CARD.THE_SMITH": {
       "nameEn": "The Smith",
@@ -28508,9 +28508,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Draw 2 cards.\nGain 2.\nAdd a Soot into your Discard Pile.",
-      "descResolvedJa": "カードを2枚引く。\n2を得る。\nすすを1枚捨て札に加える。",
-      "descResolvedEnUpgraded": "Draw 2 cards.\nGain 2.\nAdd a Soot into your Discard Pile."
+      "descResolvedEn": "Draw 2 cards.\nGain 2.\nAdd 2 Soot into your Draw Pile.",
+      "descResolvedJa": "カードを2枚引く。\n2を得る。\nすすを2枚山札に加える。",
+      "descResolvedEnUpgraded": "Draw 2 cards.\nGain 2.\nAdd 2 Soot into your Draw Pile."
     },
     "CARD.THE_TOWER": {
       "nameEn": "The Tower",
@@ -28552,9 +28552,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 2 damage for each floor traveled.",
-      "descResolvedJa": "通過した階1つにつき、2ダメージを与える。",
-      "descResolvedEnUpgraded": "Deal 2 damage for each floor traveled."
+      "descResolvedEn": "Deal 1 damage for each floor traveled.",
+      "descResolvedJa": "通過した階1つにつき、1ダメージを与える。",
+      "descResolvedEnUpgraded": "Deal 1 damage for each floor traveled."
     },
     "CARD.THE_WORLD": {
       "nameEn": "The World",
@@ -29225,7 +29225,7 @@
       "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
-      "drawRelated": false,
+      "drawRelated": true,
       "allEnemiesAttack": false,
       "weak": false,
       "vulnerable": false,
@@ -29256,9 +29256,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 40(43) damage and return this card to your Hand.",
-      "descResolvedJa": "矢を放ち、40(43)ダメージを与える。このカードを手札に戻す。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 43 damage and return this card to your Hand."
+      "descResolvedEn": "Shoot an Arrow to deal 40(42) damage and draw 2 cards.",
+      "descResolvedJa": "矢を放ち、40(42)ダメージを与え、カードを2枚引く。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 42 damage and draw 2 cards."
     },
     "CARD.TRUE_GRIT": {
       "nameEn": "True Grit",
@@ -29307,8 +29307,8 @@
     "CARD.TUNE": {
       "nameEn": "Tune",
       "nameJa": "調律",
-      "cost": "2",
-      "upgradedCost": "1",
+      "cost": "1",
+      "upgradedCost": "",
       "type": "Power",
       "rarity": "Uncommon",
       "character": "Fool",
@@ -29344,9 +29344,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "At the end of your turn, if you have a Ki Melody, the next card you play costs 0 Energy .",
-      "descResolvedJa": "ターン終了時、キの旋律を奏でていた場合、次にプレイするカードのコストが0 エナジー になる。",
-      "descResolvedEnUpgraded": "At the end of your turn, if you have a Ki Melody, the next card you play costs 0 Energy ."
+      "descResolvedEn": "Whenever you gain a Ki Melody, Upgrade 1} random card in your Hand.",
+      "descResolvedJa": "キの旋律を奏でるたび、手札のランダムなカードを1枚アップグレードする。",
+      "descResolvedEnUpgraded": "Whenever you gain a Ki Melody, Upgrade 1} random card in your Hand."
     },
     "CARD.TURBO": {
       "nameEn": "TURBO",
@@ -29435,6 +29435,50 @@
       "descResolvedEn": "Another player chooses a card in their Draw Pile to add into their Hand.",
       "descResolvedJa": "他のプレイヤー1人は、自分の山札からカードを1枚選び、自身の手札に加える。",
       "descResolvedEnUpgraded": "Another player chooses a card in their Draw Pile to add into their Hand."
+    },
+    "CARD.TWIN_SHOT": {
+      "nameEn": "Twin Shot",
+      "nameJa": "ツインショット",
+      "cost": "1",
+      "upgradedCost": "",
+      "type": "Attack",
+      "rarity": "Common",
+      "character": "Fool",
+      "blockGiver": false,
+      "drawRelated": false,
+      "allEnemiesAttack": false,
+      "weak": false,
+      "vulnerable": false,
+      "necroOsty": false,
+      "necroSoul": false,
+      "necroDoom": false,
+      "necroSummon": false,
+      "ironcladStrength": false,
+      "ironcladExhaust": false,
+      "ironcladStrike": false,
+      "silentPoison": false,
+      "silentShiv": false,
+      "defectChannel": false,
+      "defectFocus": false,
+      "defectZeroEnergy": false,
+      "regentForge": false,
+      "regentBlade": false,
+      "regentCreate": false,
+      "regentStarGain": false,
+      "regentStarSpend": false,
+      "exhaustKeyword": false,
+      "exhaustKeywordUpgraded": false,
+      "etherealKeyword": false,
+      "etherealKeywordUpgraded": false,
+      "exhaustAction": false,
+      "foolShoot": true,
+      "foolImpale": false,
+      "foolMelody": false,
+      "foolSadness": false,
+      "foolStretch": false,
+      "descResolvedEn": "Shoot an Arrow to deal 40(43) damage twice.",
+      "descResolvedJa": "矢を放ち、40(43)ダメージを2回与える。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 43 damage twice."
     },
     "CARD.TWIN_STRIKE": {
       "nameEn": "Twin Strike",
@@ -29967,7 +30011,7 @@
     "CARD.UPROOT": {
       "nameEn": "Uproot",
       "nameJa": "根こそぎ",
-      "cost": "1",
+      "cost": "0",
       "upgradedCost": "",
       "type": "Skill",
       "rarity": "Uncommon",
@@ -30224,9 +30268,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever you gain a Wah Melody, deal 9 damage to ALL enemies.",
-      "descResolvedJa": "ワーの旋律を奏でるたび、すべての敵に9ダメージを与える。",
-      "descResolvedEnUpgraded": "Whenever you gain a Wah Melody, deal 9 damage to ALL enemies."
+      "descResolvedEn": "Whenever you gain a Wah Melody, deal 7 damage to ALL enemies.",
+      "descResolvedJa": "ワーの旋律を奏でるたび、すべての敵に7ダメージを与える。",
+      "descResolvedEnUpgraded": "Whenever you gain a Wah Melody, deal 7 damage to ALL enemies."
     },
     "CARD.VITRIOL": {
       "nameEn": "Vitriol",
@@ -30268,9 +30312,9 @@
       "foolMelody": false,
       "foolSadness": true,
       "foolStretch": false,
-      "descResolvedEn": "Apply 2 Weak.\nAdd a Sadness into your Hand.",
-      "descResolvedJa": "脱力2を付与する。\n悲しみを1枚手札に加える。",
-      "descResolvedEnUpgraded": "Apply 2 Weak.\nAdd a Sadness into your Hand."
+      "descResolvedEn": "Apply 2 Weak.\nAdd 2 Sadness into your Hand.",
+      "descResolvedJa": "脱力2を付与する。\n悲しみを2枚手札に加える。",
+      "descResolvedEnUpgraded": "Apply 2 Weak.\nAdd 2 Sadness into your Hand."
     },
     "CARD.VOID": {
       "nameEn": "Void",
@@ -30539,7 +30583,7 @@
     "CARD.WAH_CHO_KI": {
       "nameEn": "Wah Cho Ki",
       "nameJa": "ワー・チョ・キ",
-      "cost": "1",
+      "cost": "2",
       "upgradedCost": "",
       "type": "Attack",
       "rarity": "Rare",
@@ -30576,9 +30620,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 8(11) Block.\nDeal 8(11) damage.\nDraw 1 card.",
-      "descResolvedJa": "8(11)ブロックを得る。\n8(11)ダメージを与える。\nカードを1枚引く。",
-      "descResolvedEnUpgraded": "Gain 11 Block.\nDeal 11 damage.\nDraw 1 card."
+      "descResolvedEn": "Deal 8(10) damage.\nGain 8(10) Block.\nDraw 1 card.",
+      "descResolvedJa": "8(10)ダメージを与える。\n8(10)ブロックを得る。\nカードを1枚引く。",
+      "descResolvedEnUpgraded": "Deal 10 damage.\nGain 10 Block.\nDraw 1 card."
     },
     "CARD.WAH_HAMMER": {
       "nameEn": "Wah Hammer",
@@ -30620,9 +30664,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(11) damage.\nDeals double damage to Impaled enemies.",
-      "descResolvedJa": "8(11)ダメージを与える。\n刺矢状態の敵には2倍のダメージを与える。",
-      "descResolvedEnUpgraded": "Deal 11 damage.\nDeals double damage to Impaled enemies."
+      "descResolvedEn": "Deal 8(10) damage.\nDeals double damage to Impaled enemies.",
+      "descResolvedJa": "8(10)ダメージを与える。\n刺矢状態の敵には2倍のダメージを与える。",
+      "descResolvedEnUpgraded": "Deal 10 damage.\nDeals double damage to Impaled enemies."
     },
     "CARD.WAH_KI": {
       "nameEn": "Wah Ki",
@@ -30633,7 +30677,7 @@
       "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
-      "drawRelated": true,
+      "drawRelated": false,
       "allEnemiesAttack": false,
       "weak": false,
       "vulnerable": false,
@@ -30664,9 +30708,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(10) damage 2 times.\nNext turn, gain 1 and draw 1 card.",
-      "descResolvedJa": "8(10)ダメージを2回与える。\n次のターン、1を得てカードを1枚引く。",
-      "descResolvedEnUpgraded": "Deal 10 damage 2 times.\nNext turn, gain 1 and draw 1 card."
+      "descResolvedEn": "Deal 8 damage 2 times.\nPut a card from your Discard Pile on top of your Draw Pile.",
+      "descResolvedJa": "8ダメージを2回与える。\n捨て札のカードを1枚山札の一番上に置く。",
+      "descResolvedEnUpgraded": "Deal 8 damage 2 times.\nPut a card from your Discard Pile on top of your Draw Pile."
     },
     "CARD.WAH_SWEEP": {
       "nameEn": "Wah Sweep",
@@ -30752,9 +30796,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8 damage to ALL enemies.\nDeals 4(6) additional damage for ALL your cards containing “Wah”, “Cho”, or “Ki”.",
-      "descResolvedJa": "すべての敵に\n8ダメージを与える。\nすべての場所にある「ワー」「チョ」「キ」を名前に含むカード1枚につき、ダメージが4(6)増加する。",
-      "descResolvedEnUpgraded": "Deal 8 damage to ALL enemies.\nDeals 6 additional damage for ALL your cards containing “Wah”, “Cho”, or “Ki”."
+      "descResolvedEn": "Deal 8 damage to ALL enemies.\nDeals 4(6) additional damage for ALL your cards containing “Cho” or “Ki”.",
+      "descResolvedJa": "すべての敵に\n8ダメージを与える。\nすべての場所にある「チョ」か「キ」のカード1枚につき、ダメージが4(6)増加する。",
+      "descResolvedEnUpgraded": "Deal 8 damage to ALL enemies.\nDeals 6 additional damage for ALL your cards containing “Cho” or “Ki”."
     },
     "CARD.WAH_TOUCH": {
       "nameEn": "Wah Touch",
@@ -33897,24 +33941,6 @@
       "foolStretch": false,
       "descResolvedEn": "At the start of each combat, Channel [Lightning] Lightning. Lightning deals [ExtraDamage] additional damage.",
       "descResolvedJa": "戦闘開始時、ライトニング[Lightning]を生成する。ライトニングのダメージが[ExtraDamage]増加する。"
-    },
-    "INK_BOTTLE": {
-      "nameEn": "Ink Bottle",
-      "nameJa": "インク瓶",
-      "titleEn": "Ink Bottle",
-      "titleJa": "インク瓶",
-      "rarity": "",
-      "relicBlockGiver": false,
-      "relicDrawRelated": true,
-      "weak": false,
-      "vulnerable": false,
-      "foolShoot": false,
-      "foolImpale": false,
-      "foolMelody": false,
-      "foolSadness": false,
-      "foolStretch": false,
-      "descResolvedEn": "Every time you play [CardThreshold] card, draw [Cards] card.",
-      "descResolvedJa": "カードを[CardThreshold]枚プレイするたび、カードを[Cards]枚引く。"
     },
     "INTIMIDATING_HELMET": {
       "nameEn": "Intimidating Helmet",
