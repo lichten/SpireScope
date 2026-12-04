@@ -24,7 +24,8 @@ cd macos
 swift build                 # ビルド
 swift test                  # テスト（C# 実装とのゴールデンテスト含む）
 swift run SpireScopeApp     # 起動（開発用）
-Scripts/make-app.sh         # out/SpireScope.app を生成（ad-hoc 署名）
+Scripts/make-app.sh         # out/SpireScope.app を生成（署名 ID は自動選択、下記）
+Scripts/run-app.sh          # make-app.sh → 起動中の旧プロセスを終了 → .app を起動
 ```
 
 - **初回アセット抽出**（画像・ローカライズ）: `dotnet run --project ctex-to-png -- setup`。
@@ -53,7 +54,9 @@ Scripts/make-app.sh         # out/SpireScope.app を生成（ad-hoc 署名）
   - **TCC（画面収録）は署名済み `.app` に付与される**。キャプチャの動作検証は `swift run` ではなく
     `Scripts/make-app.sh` → `out/SpireScope.app` で行う（`swift run` だとターミナルに権限が付く）。
     再許可が要るときは `tccutil reset ScreenCapture com.lichtenlab.spirescope`。
-    ad-hoc 署名はリビルドで要再許可になり得る（`CODESIGN_IDENTITY` で自己署名証明書を指定可）。
+    ad-hoc 署名は指定要件が cdhash になり、リビルドのたびに要再許可になる（システム設定では許可済みに
+    見えるのに効かない）。そのため `make-app.sh` は `CODESIGN_IDENTITY` → Keychain のコード署名用証明書
+    （自動検出）→ ad-hoc の順で署名 ID を選ぶ。ad-hoc から切り替えた直後は上記 `tccutil reset` を一度行う。
   - **ヘッドレス較正 CLI**: `swift run capture-verify <frame.png> [--client x,y,w,h] [--crops dir]`。
     アプリの「フレームを保存」か Windows 版 `STS2_DUMP_DIR` のダンプ PNG に対して TCC 権限なしで
     認識を検証できる。ゴールデンテストは `Tests/SpireScopeCaptureTests/Fixtures/`（README 参照）。
