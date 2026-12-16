@@ -744,9 +744,9 @@
       "foolMelody": false,
       "foolSadness": true,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8 damage.\nDeals 6 additional damage for each Sadness you have created this combat.",
-      "descResolvedJa": "8ダメージを与える。\nこの戦闘中に生成した悲しみ1枚につき、ダメージが6増加する。",
-      "descResolvedEnUpgraded": "Deal 8 damage.\nDeals 6 additional damage for each Sadness you have created this combat."
+      "descResolvedEn": "Deal 8 damage.\nDeals 6(8) additional damage for each Sadness you have created this combat.",
+      "descResolvedJa": "8ダメージを与える。\nこの戦闘中に生成した悲しみ1枚につき、ダメージが6(8)増加する。",
+      "descResolvedEnUpgraded": "Deal 8 damage.\nDeals 8 additional damage for each Sadness you have created this combat."
     },
     "CARD.ANOINTED": {
       "nameEn": "Anointed",
@@ -1052,9 +1052,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(10) damage.\nGain 6 Aim.",
-      "descResolvedJa": "8(10)ダメージを与える。\n弓力6を得る",
-      "descResolvedEnUpgraded": "Deal 10 damage.\nGain 6 Aim."
+      "descResolvedEn": "Deal 8(11) damage.\nGain 6 Aim.",
+      "descResolvedJa": "8(11)ダメージを与える。\n弓力6を得る",
+      "descResolvedEnUpgraded": "Deal 11 damage.\nGain 6 Aim."
     },
     "CARD.ARSENAL": {
       "nameEn": "Arsenal",
@@ -2504,9 +2504,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": true,
-      "descResolvedEn": "Shoot an Arrow to deal 40(43) damage and gain Stretch equal to the damage dealt.",
-      "descResolvedJa": "矢を放ち、40(43)ダメージを与える。与えたダメージに等しいストレッチを得る。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 43 damage and gain Stretch equal to the damage dealt."
+      "descResolvedEn": "Shoot an Arrow to deal 40(44) damage and gain Stretch equal to the damage dealt.",
+      "descResolvedJa": "矢を放ち、40(44)ダメージを与える。与えたダメージに等しいストレッチを得る。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 44 damage and gain Stretch equal to the damage dealt."
     },
     "CARD.BLOT_OUT_THE_SKY": {
       "nameEn": "Blot out the Sky",
@@ -4711,7 +4711,7 @@
     "CARD.CHO_CHORUS": {
       "nameEn": "Cho Chorus",
       "nameJa": "チョ・コーラス",
-      "cost": "3",
+      "cost": "2",
       "upgradedCost": "",
       "type": "Skill",
       "rarity": "Rare",
@@ -4749,7 +4749,7 @@
       "foolSadness": false,
       "foolStretch": false,
       "descResolvedEn": "Gain 8(12) Block.\nPlay ALL “Wah” and “Ki” cards in your Hand.",
-      "descResolvedJa": "8(12)ブロックを得る。\n手札にある「ワー」「キ」のカードをすべてプレイする。",
+      "descResolvedJa": "8(12)ブロックを得る。\n手札にある「ワー」と「キ」のカードをすべてプレイする。",
       "descResolvedEnUpgraded": "Gain 12 Block.\nPlay ALL “Wah” and “Ki” cards in your Hand."
     },
     "CARD.CHO_FIRM": {
@@ -4880,9 +4880,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 8(10) Block twice.\nCosts 2 less Energy if you have a Wah Melody or Ki Melody.",
-      "descResolvedJa": "8(10)ブロックを2回得る。\nワーの旋律かキの旋律を奏でていた場合、コストが2 エナジー 減少する。",
-      "descResolvedEnUpgraded": "Gain 10 Block twice.\nCosts 2 less Energy if you have a Wah Melody or Ki Melody."
+      "descResolvedEn": "Gain 8(10) Block twice.\nCosts 2 less Energy if you have a “Wah” or “Ki” Melody.",
+      "descResolvedJa": "8(10)ブロックを2回得る。\n「ワー」か「キ」の旋律を奏でている場合、コストが2 エナジー 減少する。",
+      "descResolvedEnUpgraded": "Gain 10 Block twice.\nCosts 2 less Energy if you have a “Wah” or “Ki” Melody."
     },
     "CARD.CHO_READY": {
       "nameEn": "Cho Ready",
@@ -5584,9 +5584,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever an enemy dies, ALL players gain 1.",
-      "descResolvedJa": "敵が死亡するたび、すべてのプレイヤーが1を得る。",
-      "descResolvedEnUpgraded": "Whenever an enemy dies, ALL players gain 1."
+      "descResolvedEn": "Whenever ANYONE dies, ALL players gain 1.",
+      "descResolvedJa": "Whenever ANYONE dies, ALL players gain 1.",
+      "descResolvedEnUpgraded": "Whenever ANYONE dies, ALL players gain 1."
     },
     "CARD.CONCOCT": {
       "nameEn": "Concoct",
@@ -5810,7 +5810,7 @@
     },
     "CARD.CONVERGENCE": {
       "nameEn": "Convergence",
-      "nameJa": "集約",
+      "nameJa": "収束",
       "cost": "1",
       "upgradedCost": "",
       "type": "Skill",
@@ -7043,7 +7043,7 @@
     "CARD.DEATH_MARCH": {
       "nameEn": "Death March",
       "nameJa": "死の行進",
-      "cost": "1",
+      "cost": "0",
       "upgradedCost": "",
       "type": "Attack",
       "rarity": "Uncommon",
@@ -8312,9 +8312,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8 damage.\nThe enemy takes 50% additional damage from Shots this turn.",
-      "descResolvedJa": "8ダメージを与える。\nこのターン、対象の敵はショットから受けるダメージが50%増加する。",
-      "descResolvedEnUpgraded": "Deal 8 damage.\nThe enemy takes 50% additional damage from Shots this turn."
+      "descResolvedEn": "Deal 8 damage.\nThe enemy takes 50% additional damage from the next Shot.",
+      "descResolvedJa": "8ダメージを与える。\n対象の敵が次のショットから受けるダメージが50%増加する。",
+      "descResolvedEnUpgraded": "Deal 8 damage.\nThe enemy takes 50% additional damage from the next Shot."
     },
     "CARD.DISMANTLE": {
       "nameEn": "Dismantle",
@@ -10345,7 +10345,7 @@
       "nameJa": "畏怖",
       "cost": "1",
       "upgradedCost": "",
-      "type": "Attack",
+      "type": "Skill",
       "rarity": "Common",
       "character": "Necrobinder",
       "blockGiver": false,
@@ -10380,9 +10380,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8 damage.\nApply 1 Vulnerable.",
-      "descResolvedJa": "8ダメージを与える。\n弱体1を付与する。",
-      "descResolvedEnUpgraded": "Deal 8 damage.\nApply 1 Vulnerable."
+      "descResolvedEn": "Apply 2 Vulnerable.",
+      "descResolvedJa": "弱体2を付与する。",
+      "descResolvedEnUpgraded": "Apply 2 Vulnerable."
     },
     "CARD.FEED": {
       "nameEn": "Feed",
@@ -13108,9 +13108,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 8 Block.\nGain 4(6) additional Block for each Melody you have.",
-      "descResolvedJa": "8ブロックを得る。\n奏でた旋律1つにつき、追加で4(6)ブロックを得る。",
-      "descResolvedEnUpgraded": "Gain 8 Block.\nGain 6 additional Block for each Melody you have."
+      "descResolvedEn": "Gain 8(10) Block.\nGain Block an additional time for each Melody you have.",
+      "descResolvedJa": "8(10)ブロックを得る。\n奏でた旋律1つにつき、追加で1回ブロックを得る。",
+      "descResolvedEnUpgraded": "Gain 10 Block.\nGain Block an additional time for each Melody you have."
     },
     "CARD.HAUNT": {
       "nameEn": "Haunt",
@@ -13944,9 +13944,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Shoot an Arrow to deal 40 damage and apply [Power] Weak and Vulnerable.",
-      "descResolvedJa": "矢を放ち、40ダメージを与える。脱力[Power]と弱体[Power]を付与する。",
-      "descResolvedEnUpgraded": "Shoot an Arrow to deal 40 damage and apply [Power] Weak and Vulnerable."
+      "descResolvedEn": "Shoot an Arrow to deal 40(42) damage and apply [Power] Weak and Vulnerable.",
+      "descResolvedJa": "矢を放ち、40(42)ダメージを与える。脱力[Power]と弱体[Power]を付与する。",
+      "descResolvedEnUpgraded": "Shoot an Arrow to deal 42 damage and apply [Power] Weak and Vulnerable."
     },
     "CARD.HOLOGRAM": {
       "nameEn": "Hologram",
@@ -15484,9 +15484,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Next turn, gain 4.\nIf you have a Wah Melody or Cho Melody, Retain your Hand this turn.",
-      "descResolvedJa": "次のターン、4を得る。\nワーの旋律かチョの旋律を奏でていた場合、このターン、\n手札をすべて保留する。",
-      "descResolvedEnUpgraded": "Next turn, gain 4.\nIf you have a Wah Melody or Cho Melody, Retain your Hand this turn."
+      "descResolvedEn": "Next turn, gain 4.\nIf you have a “Wah” or “Cho” Melody, Retain your Hand this turn.",
+      "descResolvedJa": "次のターン、4を得る。\n「ワー」か「チョ」の旋律を奏でている場合、このターン、手札をすべて保留する。",
+      "descResolvedEnUpgraded": "Next turn, gain 4.\nIf you have a “Wah” or “Cho” Melody, Retain your Hand this turn."
     },
     "CARD.KI_VERSE": {
       "nameEn": "Ki Verse",
@@ -15528,9 +15528,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "The next} “Wah” or “Cho” card you play this turn is played an additional time.",
-      "descResolvedJa": "このターン、次にプレイする「ワー」か「チョ」のカード[KiVersePower]枚は、追加で1回プレイされる。",
-      "descResolvedEnUpgraded": "The next} “Wah” or “Cho” card you play this turn is played an additional time."
+      "descResolvedEn": "The next} “Wah” or “Cho” card you play is played an additional time.",
+      "descResolvedJa": "次にプレイする「ワー」か「チョ」のカード[KiVersePower]枚は、追加で1回プレイされる。",
+      "descResolvedEnUpgraded": "The next} “Wah” or “Cho” card you play is played an additional time."
     },
     "CARD.KI_WHIP": {
       "nameEn": "Ki Whip",
@@ -16151,8 +16151,8 @@
     "CARD.LOCKED_IN": {
       "nameEn": "Locked In",
       "nameJa": "狙いを定めて",
-      "cost": "1",
-      "upgradedCost": "0",
+      "cost": "0",
+      "upgradedCost": "",
       "type": "Skill",
       "rarity": "Uncommon",
       "character": "Fool",
@@ -16178,7 +16178,7 @@
       "regentCreate": false,
       "regentStarGain": false,
       "regentStarSpend": false,
-      "exhaustKeyword": false,
+      "exhaustKeyword": true,
       "exhaustKeywordUpgraded": false,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
@@ -16320,9 +16320,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "When you gain every Melody, gain 12 Block.",
-      "descResolvedJa": "すべての旋律を奏でると、12ブロックを得る。",
-      "descResolvedEnUpgraded": "When you gain every Melody, gain 12 Block."
+      "descResolvedEn": "When you gain every Melody, gain 16 Block.",
+      "descResolvedJa": "すべての旋律を奏でると、16ブロックを得る。",
+      "descResolvedEnUpgraded": "When you gain every Melody, gain 16 Block."
     },
     "CARD.LUMINESCE": {
       "nameEn": "Luminesce",
@@ -19082,7 +19082,7 @@
       "regentCreate": false,
       "regentStarGain": false,
       "regentStarSpend": false,
-      "exhaustKeyword": true,
+      "exhaustKeyword": false,
       "exhaustKeywordUpgraded": false,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
@@ -21293,7 +21293,7 @@
       "foolSadness": false,
       "foolStretch": false,
       "descResolvedEn": "Deal 8 damage to ALL enemies for each 1 gained this turn.",
-      "descResolvedJa": "このターンに得た1一つにつき、すべての敵に8ダメージを与える。",
+      "descResolvedJa": "このターンに得た11つにつき、すべての敵に8ダメージを与える。",
       "descResolvedEnUpgraded": "Deal 8 damage to ALL enemies for each 1 gained this turn."
     },
     "CARD.RAGE": {
@@ -23096,9 +23096,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(11) damage.\nAdd Ethereal to a card in your Hand.",
+      "descResolvedEn": "Deal 8(11) damage.\nAdd Ethereal to 1 card in your Hand.",
       "descResolvedJa": "8(11)ダメージを与える。\n手札のカード1枚がエセリアルを得る。",
-      "descResolvedEnUpgraded": "Deal 11 damage.\nAdd Ethereal to a card in your Hand."
+      "descResolvedEnUpgraded": "Deal 11 damage.\nAdd Ethereal to 1 card in your Hand."
     },
     "CARD.SEANCE": {
       "nameEn": "Seance",
@@ -24108,9 +24108,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Gain 1 Aim.\nIf a non-minion enemy dies this turn, permanently increase this card's Aim by 2.",
-      "descResolvedJa": "弓力1を得る。\nこのターンにミニオンでない敵が死亡した場合、このカードの弓力が永続的に2増加する。",
-      "descResolvedEnUpgraded": "Gain 1 Aim.\nIf a non-minion enemy dies this turn, permanently increase this card's Aim by 2."
+      "descResolvedEn": "Gain 1 Aim.\nIf your next Shot kills an enemy, permanently increase this card's Aim by 3.",
+      "descResolvedJa": "弓力1を得る。\n次のショットで敵を倒した場合、このカードの弓力が永続的に3増加する。",
+      "descResolvedEnUpgraded": "Gain 1 Aim.\nIf your next Shot kills an enemy, permanently increase this card's Aim by 3."
     },
     "CARD.SHROUD": {
       "nameEn": "Shroud",
@@ -24335,7 +24335,7 @@
     "CARD.SIMPLETON": {
       "nameEn": "Simpleton",
       "nameJa": "能天気",
-      "cost": "2",
+      "cost": "1",
       "upgradedCost": "",
       "type": "Power",
       "rarity": "Rare",
@@ -24944,9 +24944,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever you gain a Cho Melody, gain 4 Block.",
-      "descResolvedJa": "チョの旋律を奏でるたび、4ブロックを得る。",
-      "descResolvedEnUpgraded": "Whenever you gain a Cho Melody, gain 4 Block."
+      "descResolvedEn": "Whenever you gain a “Cho” Melody, gain 4 Block.",
+      "descResolvedJa": "「チョ」の旋律を奏でるたび、4ブロックを得る。",
+      "descResolvedEnUpgraded": "Whenever you gain a “Cho” Melody, gain 4 Block."
     },
     "CARD.SOOT": {
       "nameEn": "Soot",
@@ -25033,7 +25033,7 @@
       "foolSadness": true,
       "foolStretch": false,
       "descResolvedEn": "Deal 8(12) damage.\nAdd 1 Sadness into your Hand.",
-      "descResolvedJa": "Deal 8(12) damage.\nAdd 1 Sadness into your Hand.",
+      "descResolvedJa": "8(12)ダメージを与える。\n悲しみを1枚手札に加える。",
       "descResolvedEnUpgraded": "Deal 12 damage.\nAdd 1 Sadness into your Hand."
     },
     "CARD.SOUL": {
@@ -25215,7 +25215,7 @@
     "CARD.SOW": {
       "nameEn": "Sow",
       "nameJa": "種まき",
-      "cost": "1",
+      "cost": "2",
       "upgradedCost": "",
       "type": "Attack",
       "rarity": "Common",
@@ -25252,9 +25252,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(11) damage to ALL enemies.",
-      "descResolvedJa": "すべての敵に8(11)ダメージを与える。",
-      "descResolvedEnUpgraded": "Deal 11 damage to ALL enemies."
+      "descResolvedEn": "Deal 8(12) damage to ALL enemies.",
+      "descResolvedJa": "すべての敵に8(12)ダメージを与える。",
+      "descResolvedEnUpgraded": "Deal 12 damage to ALL enemies."
     },
     "CARD.SPECTRUM_SHIFT": {
       "nameEn": "Spectrum Shift",
@@ -25875,9 +25875,9 @@
     "CARD.STEADY_CADENCE": {
       "nameEn": "Steady Cadence",
       "nameJa": "安定したカデンツ",
-      "cost": "1",
+      "cost": "0",
       "upgradedCost": "",
-      "type": "Attack",
+      "type": "Skill",
       "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
@@ -25902,7 +25902,7 @@
       "regentCreate": false,
       "regentStarGain": false,
       "regentStarSpend": false,
-      "exhaustKeyword": false,
+      "exhaustKeyword": true,
       "exhaustKeywordUpgraded": false,
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
@@ -25912,9 +25912,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(11) damage.\nDraw 1 card for each Melody you have.",
-      "descResolvedJa": "8(11)ダメージを与える。\n奏でた旋律1つにつき、カードを1枚引く。",
-      "descResolvedEnUpgraded": "Deal 11 damage.\nDraw 1 card for each Melody you have."
+      "descResolvedEn": "Draw 1 card for each Melody you have.\nLose all Melodies.",
+      "descResolvedJa": "奏でた旋律1つにつき、カードを1枚引く。\nすべての旋律を失う。",
+      "descResolvedEnUpgraded": "Draw 1 card for each Melody you have.\nLose all Melodies."
     },
     "CARD.STOKE": {
       "nameEn": "Stoke",
@@ -29307,7 +29307,7 @@
     "CARD.TUNE": {
       "nameEn": "Tune",
       "nameJa": "調律",
-      "cost": "1",
+      "cost": "2",
       "upgradedCost": "",
       "type": "Power",
       "rarity": "Uncommon",
@@ -29339,14 +29339,14 @@
       "etherealKeyword": false,
       "etherealKeywordUpgraded": false,
       "exhaustAction": false,
-      "foolShoot": false,
+      "foolShoot": true,
       "foolImpale": false,
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever you gain a Ki Melody, Upgrade 1} random card in your Hand.",
-      "descResolvedJa": "キの旋律を奏でるたび、手札のランダムなカードを1枚アップグレードする。",
-      "descResolvedEnUpgraded": "Whenever you gain a Ki Melody, Upgrade 1} random card in your Hand."
+      "descResolvedEn": "Whenever you gain a “Ki” Melody, gain 8 Aim.",
+      "descResolvedJa": "「キ」の旋律を奏でるたび、弓力8を得る。",
+      "descResolvedEnUpgraded": "Whenever you gain a “Ki” Melody, gain 8 Aim."
     },
     "CARD.TURBO": {
       "nameEn": "TURBO",
@@ -30231,14 +30231,14 @@
     "CARD.VIOLENT_CHORD": {
       "nameEn": "Violent Chord",
       "nameJa": "荒ぶるコード",
-      "cost": "1",
+      "cost": "0",
       "upgradedCost": "",
       "type": "Power",
       "rarity": "Uncommon",
       "character": "Fool",
       "blockGiver": false,
       "drawRelated": false,
-      "allEnemiesAttack": true,
+      "allEnemiesAttack": false,
       "weak": false,
       "vulnerable": false,
       "necroOsty": false,
@@ -30268,9 +30268,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Whenever you gain a Wah Melody, deal 7 damage to ALL enemies.",
-      "descResolvedJa": "ワーの旋律を奏でるたび、すべての敵に7ダメージを与える。",
-      "descResolvedEnUpgraded": "Whenever you gain a Wah Melody, deal 7 damage to ALL enemies."
+      "descResolvedEn": "Whenever you gain a “Wah” Melody, deal 7 damage to a random enemy.",
+      "descResolvedJa": "「ワー」の旋律を奏でるたび、ランダムな敵に7ダメージを与える。",
+      "descResolvedEnUpgraded": "Whenever you gain a “Wah” Melody, deal 7 damage to a random enemy."
     },
     "CARD.VITRIOL": {
       "nameEn": "Vitriol",
@@ -30532,9 +30532,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8(12) damage to ALL enemies.\nIf you have a Cho Melody or Ki Melody, hits twice.",
-      "descResolvedJa": "すべての敵に\n8(12)ダメージを与える。\nチョの旋律かキの旋律を奏でていた場合、2回攻撃する。",
-      "descResolvedEnUpgraded": "Deal 12 damage to ALL enemies.\nIf you have a Cho Melody or Ki Melody, hits twice."
+      "descResolvedEn": "Deal 8(12) damage to ALL enemies.\nIf you have a “Cho” or “Ki” Melody, hits twice.",
+      "descResolvedJa": "すべての敵に8(12)ダメージを与える。\n「チョ」か「キ」の旋律を奏でている場合、2回攻撃する。",
+      "descResolvedEnUpgraded": "Deal 12 damage to ALL enemies.\nIf you have a “Cho” or “Ki” Melody, hits twice."
     },
     "CARD.WAH_CHO": {
       "nameEn": "Wah Cho",
@@ -30796,9 +30796,9 @@
       "foolMelody": true,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "Deal 8 damage to ALL enemies.\nDeals 4(6) additional damage for ALL your cards containing “Cho” or “Ki”.",
-      "descResolvedJa": "すべての敵に\n8ダメージを与える。\nすべての場所にある「チョ」か「キ」のカード1枚につき、ダメージが4(6)増加する。",
-      "descResolvedEnUpgraded": "Deal 8 damage to ALL enemies.\nDeals 6 additional damage for ALL your cards containing “Cho” or “Ki”."
+      "descResolvedEn": "Deal 8 damage to ALL enemies.\nDeals 4(6) additional damage for ALL your “Cho” or “Ki” cards.",
+      "descResolvedJa": "すべての敵に8ダメージを与える。\nすべての場所にある「チョ」か「キ」のカード1枚につき、ダメージが4(6)増加する。",
+      "descResolvedEnUpgraded": "Deal 8 damage to ALL enemies.\nDeals 6 additional damage for ALL your “Cho” or “Ki” cards."
     },
     "CARD.WAH_TOUCH": {
       "nameEn": "Wah Touch",
@@ -31508,7 +31508,7 @@
       "nameEn": "Yah!",
       "nameJa": "ヤーッ！",
       "cost": "1",
-      "upgradedCost": "",
+      "upgradedCost": "0",
       "type": "Power",
       "rarity": "Rare",
       "character": "Fool",
@@ -31544,9 +31544,9 @@
       "foolMelody": false,
       "foolSadness": false,
       "foolStretch": false,
-      "descResolvedEn": "The first time you Dislodge an Arrow each turn, gain 1.",
-      "descResolvedJa": "各ターンで初めて矢を引き抜くとき、1を得る。",
-      "descResolvedEnUpgraded": "The first time you Dislodge an Arrow each turn, gain 1."
+      "descResolvedEn": "Whenever you Dislodge an Arrow, gain 1.",
+      "descResolvedJa": "矢を引き抜くたび、1を得る。",
+      "descResolvedEnUpgraded": "Whenever you Dislodge an Arrow, gain 1."
     },
     "CARD.YOGA": {
       "nameEn": "Yoga",
