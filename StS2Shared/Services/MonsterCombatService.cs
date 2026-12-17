@@ -154,8 +154,22 @@ public static class MonsterCombatService
 
     public static bool Has(string dirName) => _combat.ContainsKey(dirName);
 
-    public static MonsterCombat? Get(string dirName) =>
-        _combat.TryGetValue(dirName, out var c) ? c : null;
+    /// <summary>戦闘データを持つ全モンスター id。</summary>
+    public static IEnumerable<string> AllIds => _combat.Keys;
+
+    /// <summary>
+    /// 戦闘データ。ステートマシンを親から借りる派生モンスター（例 mysterious_knight → flail_knight）は
+    /// 技一覧が空なので、親の技一覧で補う（HP・開始パワーは自身のもの）。
+    /// </summary>
+    public static MonsterCombat? Get(string dirName)
+    {
+        if (!_combat.TryGetValue(dirName, out var c)) return null;
+        if (c.Moves.Count == 0
+            && MonsterMovePatternService.GetParent(dirName) is { } parent
+            && _combat.TryGetValue(parent, out var pc))
+            return c with { Moves = pc.Moves };
+        return c;
+    }
 
     /// <summary>手動アノテーションの行動パターン文（EN/JA）。未登録なら null。</summary>
     public static (string En, string Ja)? GetMovePattern(string dirName) =>
@@ -174,6 +188,10 @@ public static class MonsterCombatService
             var manual = japanese ? m.Ja : m.En;
             if (manual.Length > 0) return manual;
         }
+        // 派生モンスターは親の技名（ローカライズ・手動名）も見る
+        if (MonsterMovePatternService.GetParent(dirName) is { } parent
+            && !string.Equals(parent, dirName, StringComparison.OrdinalIgnoreCase))
+            return GetMoveName(parent, moveId, japanese);
         return TitleCase(moveId);
     }
 

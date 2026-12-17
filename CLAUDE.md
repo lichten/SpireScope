@@ -38,12 +38,15 @@ Scripts/run-app.sh          # make-app.sh → 起動中の旧プロセスを終�
 - **ゲーム更新時**: Windows 側で card-type-extractor を回して `Resources/v{new}/` をコミット後、
   Mac で `Scripts/sync-resources.sh` を再実行してコミット。アセットは `-- setup` を再実行。
 - **ゴールデンテスト**: `Tests/SpireScopeCoreTests/Fixtures/golden.json` は C# 実装
-  （CardDatabaseService / DescriptionFormatter）の全 ID ダンプ。C# 側の判定ロジックや
+  （CardDatabaseService / DescriptionFormatter、および `monsters` キーに MonsterCombatService /
+  MonsterMovePatternService）の全 ID ダンプ。C# 側の判定ロジックや
   リソースのバージョンを変えたら、StS2Shared を参照する一時コンソールで再生成して差し替えること。
 - **移植対応表**: `CardDatabase.swift` ← CardDatabaseService、`OverviewBuilder.swift` ←
   Form1.RefreshCombinedOverview ＋ DeckOverviewForm.BuildKeywordGroups/IsDisposable、
   `CharacterMechanics.swift` / `DescriptionFormatter.swift` / `PotionOddsService` ← 同名 C#。
-  `SpireScopeCapture`（下記）← StS2Capture.Core、`TierScores.swift`＋`TierScoreModel.swift` ← TierScoreService。
+  `SpireScopeCapture`（下記）← StS2Capture.Core、`TierScores.swift`＋`TierScoreModel.swift` ← TierScoreService、
+  `MonsterCombat.swift` ← MonsterCombatService、`MovePattern.swift` ← MonsterMovePatternService
+  （敵情報の展開表示。UI は `MonsterPatternView.swift` ← Windows 版 `Rendering/MonsterPatternRenderer.cs`）。
   **C# 側の分類ロジックを変更したら Swift 側も追従させる**（二重メンテ）。
 - **ライブキャプチャ（`Sources/SpireScopeCapture/`）**: StS2Capture.Core の移植。WGC → ScreenCaptureKit
   （`SCScreenshotManager`、macOS 14+）、Windows.Media.Ocr → Vision に置き換え、認識アルゴリズム
@@ -248,7 +251,9 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
     その意味は下の `monster_move_patterns.json` の `labels` で注記する。**ゲーム更新でヒント文字列が変わったら `labels` のキーも追従させる**
     （extractor は警告しない。MemomemoSts2 側は未注記の条件を「条件付き」と表示する）
   - 調査用: `-- --dump-il <型名> [メソッド名正規表現]`（入れ子型を含む IL 逆アセンブル）、`-- --find-callers <メンバー名正規表現>`
-  - StS2Shared に読むサービスは無く、Web サイト（MemomemoSts2）の取り込みが参照する
+  - `MonsterMovePatternService` が読み、表示用の「流れ」（初手から辿った行・分岐の選択肢・特殊な状況の行）に並べ替える
+    （アプリの敵情報が使用）。Web サイト（MemomemoSts2）の取り込みも参照し、同じ並べ替えを `services/MovePattern.php` が行う。
+    **並べ方・文言を変えるときは C#・Swift（`MovePattern.swift`）・PHP の 3 実装を揃える**（Swift はゴールデンテストで検証）
 - `monster_move_patterns.json`（**手動管理**・バージョン非依存 = `Resources/` 直下）— 行動パターンの手動注記。モンスター id ごとに
   `patternEn`/`patternJa`（自然文の補足。`MonsterCombatService.GetMovePattern` が読む）、
   `labels`（`monster_move_graph.json` のヒント文字列 → `{ja,en}` の文言）、
@@ -271,7 +276,8 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
 |---|---|
 | `Services/CardDatabaseService.cs` | カード名・説明・コスト・タイプ・シナジー判定。`_regentStarSpend` 等の HashSet はクラス初期化時に一括計算される |
 | `Services/EncounterDatabaseService.cs` | エンカウンター・アクト名の EN/JP ルックアップ |
-| `Services/MonsterCombatService.cs` | モンスター戦闘データ（`monster_combat.json`）＋行動パターン（`monster_move_patterns.json`）。ムーブ名/インテント名/パワー名/説明は `monsters`/`intents`/`powers` ローカライズから解決 |
+| `Services/MonsterCombatService.cs` | モンスター戦闘データ（`monster_combat.json`）＋行動パターン（`monster_move_patterns.json`）。ムーブ名/インテント名/パワー名/説明は `monsters`/`intents`/`powers` ローカライズから解決。派生モンスターは親の技一覧・技名で補う |
+| `Services/MonsterMovePatternService.cs` | 行動パターンの表示用整形（`monster_move_graph.json`＋`monster_move_patterns.json` の `labels`/`triggers`/`ignore`）。敵情報の展開表示が使う |
 | `Services/DescriptionFormatter.cs` | `[gold]...[/gold]` 等の BBタグと `{Var:format}` テンプレートを除去・解決 |
 | `Services/PotionOddsService.cs` | 次戦闘のポーション報酬ドロップ確率。セーブの `players[].odds.potion_reward_odds_value`（＝現在の実確率そのもの）から算出。エリート +12.5%、White Beast Statue で確定100%。根拠は `docs/potion-drop-odds.md` |
 | `CharacterMechanics.cs` | キャラクター × メカニクスのフィルタ定義（`Func<string, bool>` の配列）。Toys のキャラクター概観が参照 |
@@ -324,7 +330,9 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
 
 進行中ランのセーブを読み、デッキ・レリックを表示する。サイドのボタンで複数のサブ概観ウィンドウを開く
 （いずれも `DeckOverviewForm` を再利用。カード/レリックは Bitmap に動的描画し、クリックで外部リンクを開く）。
-ほかに敵情報（`EncounterOverviewForm`。遭遇済み・次のボスの先読みハイライト＋モンスター画像）、HP変動グラフ、
+ほかに敵情報（`EncounterOverviewForm`。遭遇済み・次のボスの先読みハイライト＋モンスター画像。行クリックで
+その場に展開し、モンスターごとの HP・技・行動パターンを `Rendering/MonsterPatternRenderer` が描く。
+未遭遇の出現予定ボスは最初から展開。名前クリックは外部リンク）、HP変動グラフ、
 ポーション報酬ドロップ確率（`PotionOddsService`。サイドパネル常時表示、`docs/potion-drop-odds.md`）、
 ライブ画面キャプチャ（StS2Capture.Core、`docs/SpireScope-LiveCapture.md`）、初回セットアップウィザードを持つ。
 ライブキャプチャの検出結果には spire-codex.com のティアスコアを併記する
