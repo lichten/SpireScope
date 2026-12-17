@@ -1,7 +1,17 @@
 {
   "bowlbug_rock": {
     "patternEn": "Always uses Headbutt. If its attack is fully blocked it becomes Dizzy (Stunned) and skips its next turn.",
-    "patternJa": "常に「ヘッドバット」を使う。攻撃を完全に防がれると「ふらつき」（スタン）状態になり、次のターンを飛ばす。"
+    "patternJa": "常に「ヘッドバット」を使う。攻撃を完全に防がれると「ふらつき」（スタン）状態になり、次のターンを飛ばす。",
+    "labels": {
+      "IsOffBalance": {
+        "ja": "攻撃を完全にブロックされたとき",
+        "en": "When its attack was fully blocked"
+      },
+      "IsOffBalance 0 ceq": {
+        "ja": "それ以外",
+        "en": "Otherwise"
+      }
+    }
   },
   "bowlbug_nectar": {
     "patternEn": "Opens with Thrash, then Buff, then always uses Thrash.",
@@ -13,6 +23,440 @@
   },
   "axebot": {
     "patternEn": "Alternates between Hammer Uppercut and The One-Two. Uses Boot Up (Block + Strength) when it respawns.",
-    "patternJa": "「ハンマーアッパーカット」と「ワンツー」を交互に使う。復活時は「起動」（ブロック＋筋力）を行う。"
+    "patternJa": "「ハンマーアッパーカット」と「ワンツー」を交互に使う。復活時は「起動」（ブロック＋筋力）を行う。",
+    "labels": {
+      "_stockOverrideAmount.HasValue": {
+        "ja": "「ストック」で倒された個体の代わりに召喚されたとき",
+        "en": "When summoned to replace a killed Axebot (Stock)"
+      },
+      "!_stockOverrideAmount.HasValue": {
+        "ja": "戦闘開始時からいる個体",
+        "en": "When present from the start of combat"
+      }
+    }
+  },
+  "chomper": {
+    "labels": {
+      "_screamFirst": {
+        "ja": "編成で「金切り声」始動に指定された個体",
+        "en": "The individual set to open with Screech"
+      },
+      "!_screamFirst": {
+        "ja": "それ以外の個体",
+        "en": "Other individuals"
+      }
+    }
+  },
+  "corpse_slug": {
+    "patternJa": "味方が倒されると「貪欲」でそれを食べ、スタンして筋力を得る（次の行動を1回飛ばす）。",
+    "patternEn": "When an ally dies, Ravenous makes it eat the corpse: it becomes Stunned (skipping its next move) and gains Strength.",
+    "labels": {
+      "StarterMoveIdx % 3 == 0": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "StarterMoveIdx % 3 == 1": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "!(StarterMoveIdx % 3 == 1)": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      }
+    }
+  },
+  "scroll_of_biting": {
+    "labels": {
+      "StarterMoveIdx % 3 == 0": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "StarterMoveIdx % 3 == 1": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "!(StarterMoveIdx % 3 == 1)": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      }
+    }
+  },
+  "decimillipede_segment": {
+    "labels": {
+      "StarterMoveIdx % 3 == 0": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "StarterMoveIdx % 3 == 1": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "!(StarterMoveIdx % 3 == 1)": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      }
+    },
+    "triggers": {
+      "DEAD": {
+        "ja": "倒されたとき（他の節が生存中。「再結合」で復活する）",
+        "en": "When killed while other segments are alive (revives via Reattach)"
+      }
+    }
+  },
+  "inklet": {
+    "labels": {
+      "_middleInklet": {
+        "ja": "中央の個体",
+        "en": "The middle Inklet"
+      },
+      "!_middleInklet": {
+        "ja": "それ以外の個体",
+        "en": "Other Inklets"
+      }
+    },
+    "ignore": [
+      "INIT_RAND"
+    ]
+  },
+  "kin_follower": {
+    "labels": {
+      "Index=0": {
+        "ja": "1体目の信者",
+        "en": "1st Follower"
+      },
+      "Index=1": {
+        "ja": "2体目の信者",
+        "en": "2nd Follower"
+      },
+      "Index=2": {
+        "ja": "3体目の信者（ドレッドモードのみ）",
+        "en": "3rd Follower (Dread mode only)"
+      }
+    }
+  },
+  "punch_construct": {
+    "labels": {
+      "StartsWithFastPunch": {
+        "ja": "イベント戦で「ファストパンチ」始動に指定された個体",
+        "en": "The individual set to open with Fast Punch (event fight)"
+      },
+      "!StartsWithFastPunch": {
+        "ja": "通常",
+        "en": "Normally"
+      }
+    }
+  },
+  "queen": {
+    "patternJa": "アマルガムが倒されると攻撃フェーズ（首をはねよ → 処刑 → 激怒 の繰り返し）へ移行する。次の行動が「燃え上がれ」の予定だった場合は即座に切り替わる。",
+    "patternEn": "Once the Amalgam dies she switches to her attack phase (Off With Your Head → Execution → Enrage, repeating). If her next move was Burn Bright For Me, it is replaced immediately.",
+    "labels": {
+      "IsDread": {
+        "ja": "ドレッドモード",
+        "en": "Dread mode"
+      },
+      "!IsDread": {
+        "ja": "通常",
+        "en": "Normally"
+      },
+      "HasAmalgamDied 0 ceq": {
+        "ja": "アマルガムが生存している間",
+        "en": "While the Amalgam is alive"
+      },
+      "HasAmalgamDied": {
+        "ja": "アマルガムが倒された後",
+        "en": "After the Amalgam has died"
+      }
+    }
+  },
+  "two_tailed_rat": {
+    "patternJa": "「バックアップ要請」は、攻撃後の待機ターンが明け、要請回数が3回未満で、空きスロットがあり、他のネズミが同時に要請しようとしていないときだけ選ばれる。",
+    "patternEn": "Call for Backup is only eligible once its wait after attacking has elapsed, fewer than 3 calls have been made, a slot is free and no other rat is already calling.",
+    "labels": {
+      "!(StarterMoveIndex != -1)": {
+        "ja": "初手の指定が無い個体",
+        "en": "Individuals with no assigned opener"
+      },
+      "StarterMoveIndex % 3 == 0": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "StarterMoveIndex % 3 == 1": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "!(StarterMoveIndex % 3 == 1)": {
+        "ja": "個体により異なる",
+        "en": "Varies per individual"
+      },
+      "CanSummon() brtrue 1 0.083333336": {
+        "ja": "増援を呼べるとき 約8%／呼べないときは残りの技で均等",
+        "en": "About 8% while backup can be called; otherwise split evenly among the other moves"
+      },
+      "CanSummon() brtrue 0 0.75": {
+        "ja": "増援を呼べるとき 75%（呼べないときは選ばれない）",
+        "en": "75% while backup can be called (never otherwise)"
+      }
+    }
+  },
+  "wriggler": {
+    "labels": {
+      "StartStunned": {
+        "ja": "戦闘中に生み出された個体（「寄生」など）",
+        "en": "Individuals spawned mid-combat (e.g. by Infested)"
+      },
+      "!StartStunned": {
+        "ja": "戦闘開始時からいる個体",
+        "en": "Individuals present from the start"
+      },
+      "Creature SlotName \"wriggler1\" Equality": {
+        "ja": "1体目の個体",
+        "en": "1st Wriggler"
+      },
+      "Creature SlotName \"wriggler2\" Equality": {
+        "ja": "2体目の個体",
+        "en": "2nd Wriggler"
+      },
+      "Creature SlotName \"wriggler3\" Equality": {
+        "ja": "3体目の個体",
+        "en": "3rd Wriggler"
+      },
+      "Creature SlotName \"wriggler4\" Equality": {
+        "ja": "4体目の個体",
+        "en": "4th Wriggler"
+      }
+    }
+  },
+  "exoskeleton": {
+    "labels": {
+      "Creature SlotName \"first\" Equality": {
+        "ja": "1体目の個体",
+        "en": "1st in the lineup"
+      },
+      "Creature SlotName \"second\" Equality": {
+        "ja": "2体目の個体",
+        "en": "2nd in the lineup"
+      },
+      "Creature SlotName \"third\" Equality": {
+        "ja": "3体目の個体",
+        "en": "3rd in the lineup"
+      },
+      "Creature SlotName \"fourth\" Equality": {
+        "ja": "4体目の個体",
+        "en": "4th in the lineup"
+      }
+    }
+  },
+  "myte": {
+    "labels": {
+      "Creature SlotName \"first\" Equality": {
+        "ja": "1体目の個体",
+        "en": "1st in the lineup"
+      },
+      "Creature SlotName \"second\" Equality": {
+        "ja": "2体目の個体",
+        "en": "2nd in the lineup"
+      }
+    }
+  },
+  "phantasmal_gardener": {
+    "labels": {
+      "Creature SlotName \"first\" Equality": {
+        "ja": "1体目の個体",
+        "en": "1st in the lineup"
+      },
+      "Creature SlotName \"second\" Equality": {
+        "ja": "2体目の個体",
+        "en": "2nd in the lineup"
+      },
+      "Creature SlotName \"third\" Equality": {
+        "ja": "3体目の個体",
+        "en": "3rd in the lineup"
+      },
+      "Creature SlotName \"fourth\" Equality": {
+        "ja": "4体目の個体",
+        "en": "4th in the lineup"
+      }
+    }
+  },
+  "nibbit": {
+    "labels": {
+      "Creature Monster IsAlone": {
+        "ja": "単体で出現したとき",
+        "en": "When it appears alone"
+      },
+      "Creature Monster IsFront": {
+        "ja": "前列の個体",
+        "en": "The front individual"
+      },
+      "Creature Monster IsFront 0 ceq": {
+        "ja": "後列の個体",
+        "en": "The back individual"
+      }
+    }
+  },
+  "toadpole": {
+    "labels": {
+      "Creature Monster IsFront": {
+        "ja": "前列の個体",
+        "en": "The front individual"
+      },
+      "Creature Monster IsFront 0 ceq": {
+        "ja": "後列の個体",
+        "en": "The back individual"
+      }
+    }
+  },
+  "fabricator": {
+    "labels": {
+      "CanFabricate": {
+        "ja": "生存しているモンスターが自分を含め4体未満のとき",
+        "en": "While fewer than 4 monsters (including itself) are alive"
+      },
+      "CanFabricate 0 ceq": {
+        "ja": "生存しているモンスターが4体以上のとき",
+        "en": "While 4 or more monsters are alive"
+      }
+    }
+  },
+  "ovicopter": {
+    "labels": {
+      "CanLay": {
+        "ja": "生存しているモンスターが自分を含め3体以下のとき",
+        "en": "While 3 or fewer monsters (including itself) are alive"
+      },
+      "CanLay 0 ceq": {
+        "ja": "生存しているモンスターが4体以上のとき",
+        "en": "While 4 or more monsters are alive"
+      }
+    }
+  },
+  "frog_knight": {
+    "labels": {
+      "HasBeetleCharged brtrue Creature CurrentHp Creature MaxHp 2 div clt 0": {
+        "ja": "HP が半分未満になった最初の1回",
+        "en": "The first time its HP is below half"
+      },
+      "HasBeetleCharged brtrue Creature CurrentHp Creature MaxHp 2 div clt 0 ceq 1": {
+        "ja": "それ以外",
+        "en": "Otherwise"
+      }
+    }
+  },
+  "knowledge_demon": {
+    "labels": {
+      "_curseOfKnowledgeCounter 3 clt": {
+        "ja": "「知識の呪い」の使用が3回未満のとき",
+        "en": "While Curse of Knowledge has been used fewer than 3 times"
+      },
+      "_curseOfKnowledgeCounter 3 clt 0 ceq": {
+        "ja": "「知識の呪い」を3回使った後",
+        "en": "After Curse of Knowledge has been used 3 times"
+      }
+    }
+  },
+  "lagavulin_matriarch": {
+    "labels": {
+      "Creature HasPower()": {
+        "ja": "眠っている間",
+        "en": "While asleep"
+      },
+      "Creature HasPower() 0 ceq": {
+        "ja": "目覚めた後",
+        "en": "Once awake"
+      }
+    }
+  },
+  "slumbering_beetle": {
+    "labels": {
+      "Creature HasPower()": {
+        "ja": "「まどろみ」中",
+        "en": "While Slumbering"
+      },
+      "Creature HasPower() 0 ceq": {
+        "ja": "目覚めた後",
+        "en": "Once awake"
+      }
+    }
+  },
+  "living_shield": {
+    "labels": {
+      "GetAllyCount() 0 cgt": {
+        "ja": "他のモンスターが生存している間",
+        "en": "While another monster is alive"
+      },
+      "GetAllyCount() 0 ceq": {
+        "ja": "他のモンスターがいなくなった後",
+        "en": "Once it is the last monster"
+      }
+    }
+  },
+  "test_subject": {
+    "labels": {
+      "Respawns 2 clt": {
+        "ja": "1回目の復活後",
+        "en": "After the 1st revival"
+      },
+      "Respawns 2 clt 0 ceq": {
+        "ja": "2回目の復活後",
+        "en": "After the 2nd revival"
+      }
+    },
+    "triggers": {
+      "RESPAWN": {
+        "ja": "倒されたとき（「適応」で強化されて復活する）",
+        "en": "When defeated (revives stronger via Adaptable)"
+      }
+    }
+  },
+  "waterfall_giant": {
+    "triggers": {
+      "ABOUT_TO_BLOW": {
+        "ja": "倒されたとき（「蒸気噴出」）",
+        "en": "When killed (Steam Eruption)"
+      }
+    }
+  },
+  "ceremonial_beast": {
+    "triggers": {
+      "STUN": {
+        "ja": "HP が初めて150以下になったとき（「すき込み」。スタン後は第2段階の行動に移る）",
+        "en": "The first time its HP reaches 150 or below (Plow): it is Stunned, then moves to its second phase"
+      }
+    }
+  },
+  "terror_eel": {
+    "triggers": {
+      "STUN": {
+        "ja": "HP が初めて50%以下になったとき（「悲鳴」）",
+        "en": "The first time its HP reaches 50% or below (Shriek)"
+      }
+    }
+  },
+  "tunneler": {
+    "triggers": {
+      "DIZZY": {
+        "ja": "「潜伏」中にブロックをすべて取り除かれたとき",
+        "en": "When all of its Block is removed while Burrowed"
+      }
+    }
+  },
+  "tough_egg": {
+    "patternJa": "「ふ化」のカウントが尽きるとふ化し、以降は「かじりつき」を繰り返す。",
+    "patternEn": "Hatches when its Hatch counter runs out, then repeats Nibble."
+  },
+  "phrog_parasite": {
+    "ignore": [
+      "RAND"
+    ]
+  },
+  "bygone_effigy": {
+    "ignore": [
+      "SLEEP_MOVE_2"
+    ]
+  },
+  "rocket": {
+    "ignore": [
+      "PRECISE_SMASH_MOVE_2"
+    ]
   }
 }

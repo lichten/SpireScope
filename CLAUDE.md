@@ -231,9 +231,26 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
   - ダメージ/連撃: attack intent ctor 引数（getter or リテラル）。ブロック/付与パワー: ムーブ本体（async → 入れ子 `<Cb>d__N.MoveNext`）の `GainBlock` / `PowerCmd.Apply<Power>`
   - 開始パワー: `AfterAddedToRoom`（async）の `PowerCmd.Apply<Power>` 総称引数
   - 動的値（`Func`/計算式）はフィールド省略（欠損）で出力しページ側フォールバック。`MonsterCombatService` が読む
-- `monster_move_patterns.json`（**手動管理**・バージョン非依存 = `Resources/` 直下）— AI 行動シーケンスの自然文 EN/JA
-  （`{Var:format}` ではなく `patternEn`/`patternJa`）。`MoveStateMachine` の分岐ロジックは静的抽出が不確実なため手動アノテーション。
-  エンカウンターに出る主要モンスターから段階的に追記する運用。`MonsterCombatService.GetMovePattern` が読む
+- `monster_move_graph.json` — モンスターの行動遷移グラフ（どの技の次に何を使うか）。`GenerateMoveStateMachine()` の IL を
+  抽象実行（スタック＋ローカル変数。前方分岐は合流点でマージ）して復元する。実装は `card-type-extractor/MonsterMoveGraph.cs`。
+  - `states`: `{ステートID: {type, …}}`。`move`（`move`＝`monster_combat.json` のムーブ id、`next`＝次のステート、
+    `mustPerformOnce`）／`random`（`RandomBranchState`。`branches[]` に `weight`・`repeat`＝`MoveRepeatType`
+    〔`CanRepeatForever`/`CanRepeatXTimes`＋`maxRepeats`/`CannotRepeat`/`UseOnlyOnce`〕・`cooldown`）／
+    `conditional`（`ConditionalBranchState`。上から順に最初に真の分岐。`conditionHint`＝条件ラムダが参照するメンバー名など）
+  - `initial`: 初手の候補。エンカウンターが個体ごとに変える場合は `when` 付きで複数（例 `kin_follower` の `Index=0`）
+  - `unreachable`: 初手から辿れないステート（スタン・復活など、パワーや `SetMoveImmediate` で外から設定される行動。未使用の残骸も含む）
+  - `externalTransitions`: モンスター自身が `SetMoveImmediate`/`ForceCurrentState` を呼ぶ（フェーズ移行あり）
+  - `hiddenInBestiary`: `ShouldShowMoveInBestiary` がゲーム内図鑑で隠す技、`inherits`: ステートマシンを持たない派生（親の id）
+  - 条件ラムダ・非定数の重みは中身を解釈せず「ヒント文字列」で出す（`conditionHint`/`weightHint`/`when`）。
+    その意味は下の `monster_move_patterns.json` の `labels` で注記する。**ゲーム更新でヒント文字列が変わったら `labels` のキーも追従させる**
+    （extractor は警告しない。MemomemoSts2 側は未注記の条件を「条件付き」と表示する）
+  - 調査用: `-- --dump-il <型名> [メソッド名正規表現]`（入れ子型を含む IL 逆アセンブル）、`-- --find-callers <メンバー名正規表現>`
+  - StS2Shared に読むサービスは無く、Web サイト（MemomemoSts2）の取り込みが参照する
+- `monster_move_patterns.json`（**手動管理**・バージョン非依存 = `Resources/` 直下）— 行動パターンの手動注記。モンスター id ごとに
+  `patternEn`/`patternJa`（自然文の補足。`MonsterCombatService.GetMovePattern` が読む）、
+  `labels`（`monster_move_graph.json` のヒント文字列 → `{ja,en}` の文言）、
+  `triggers`（`unreachable` のステート → それが起きる条件 `{ja,en}`）、`ignore`（表示しない未使用ステート）を持つ。
+  遷移そのものは自動抽出なので、ここに書くのは条件の意味とステートマシン外のフェーズ移行だけ
 
 **ローカライゼーション JSON（バージョン管理 = `Resources/{version}/localization/{eng,jpn}/`）**
 - `relics` / `card_keywords` / `afflictions` / `enchantments` / `encounters` / `acts` / `events` / `ancients` / `potions` / `rest_site_ui` / `monsters` / `intents` / `powers` の各 `.json`。
