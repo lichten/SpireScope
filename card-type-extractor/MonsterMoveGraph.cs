@@ -32,6 +32,19 @@ static class MonsterMoveGraph
         .Select(f => (OpCode)f.GetValue(null)!)
         .ToDictionary(o => o.Value);
 
+    /// <summary>
+    /// MoveState の生 ID → 技 id（monster_combat.json の <c>moves[].id</c> と共通）。
+    /// 末尾の <c>_MOVE</c> と、同じ技の 2 個目以降のステートに付く連番（<c>THRASH2</c>・<c>TACKLE_3</c>・
+    /// <c>JAB_MOVE_2</c>）を落とす。ゲームの図鑑（GenerateBestiaryMoveList）も連番付きを同じ技の重複として扱う。
+    /// </summary>
+    public static string MoveId(string raw)
+    {
+        var id = raw.EndsWith("_MOVE") ? raw[..^5] : raw;
+        id = Regex.Replace(id, @"_?\d+$", "");
+        if (id.EndsWith("_MOVE")) id = id[..^5];
+        return id.Length > 0 ? id : raw;
+    }
+
     public static List<Ins> Decode(byte[] il)
     {
         var list = new List<Ins>();
@@ -421,7 +434,7 @@ static class MonsterMoveGraph
                 {
                     var raw = (args[0] as VStr)?.S ?? "?";
                     var id = raw.EndsWith("_MOVE") ? raw[..^5] : raw;
-                    return One(new Node { Id = id, Kind = "move", Move = Regex.Replace(id, @"\d+$", "") });
+                    return One(new Node { Id = id, Kind = "move", Move = MoveId(raw) });
                 }
                 case "RandomBranchState":
                     return One(new Node { Id = (args.ElementAtOrDefault(0) as VStr)?.S ?? "?", Kind = "random" });

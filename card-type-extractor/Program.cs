@@ -3164,7 +3164,7 @@ static string Js(string s) => JsonSerializer.Serialize(s,
 
 // int を返す getter（HP/ダメージ/ブロック/付与量）の IL から (base, ascension) を解決する。
 //  パターン1: ldc.i4 <enum>; ldc.i4 <asc>; ldc.i4 <base>; call AscensionHelper.GetValueIfAscension; ret
-//             → base=末尾 ldc, asc=末尾から2番目（enum は無視）
+//             → base=呼び出し直前の ldc, asc=その 1 つ前（enum は無視。呼び出し後の補正項は見ない）
 //  パターン2: ldc.i4 <n>; ret（単一リテラル）→ base=その値, asc=null
 //  それ以外（フィールド参照・計算式・Func）→ (null,null)
 static (int? baseV, int? ascV) ResolveIntGetter(MetadataReader mr, PEReader peReader, MethodDefinitionHandle mh)
@@ -3181,7 +3181,8 @@ static (int? baseV, int? ascV) ResolveIntGetter(MetadataReader mr, PEReader peRe
         if ((il[i] == 0x28 || il[i] == 0x6F) && i + 4 < il.Length) // call/callvirt
         {
             int tok = il[i+1] | (il[i+2]<<8) | (il[i+3]<<16) | (il[i+4]<<24);
-            if (ResolveMethodName(mr, tok) == "GetValueIfAscension") ascCall = true;
+            // 呼び出し後の加算（例 TorchHeadAmalgam の「+ IsDread ? 5 : 0」）を拾わないよう、ここで打ち切る
+            if (ResolveMethodName(mr, tok) == "GetValueIfAscension") { ascCall = true; break; }
             i += 5; continue;
         }
         var (v, size) = ReadLdcI4(il, i);
@@ -3250,8 +3251,7 @@ static List<string> ParseMonsterMoves(MetadataReader mr, PEReader peReader, Type
             {
                 if (curStr != null)
                 {
-                    var rawId  = curStr.EndsWith("_MOVE") ? curStr[..^5] : curStr;
-                    var dispId = Regex.Replace(rawId, @"\d+$", "");   // THRASH2 → THRASH
+                    var dispId = MonsterMoveGraph.MoveId(curStr);   // THRASH2 / TACKLE_3 / JAB_MOVE_2 → THRASH / TACKLE / JAB
                     if (dispId.Length > 0 && seen.Add(dispId))
                     {
                         var (block, blockA, powers) = curCb != null

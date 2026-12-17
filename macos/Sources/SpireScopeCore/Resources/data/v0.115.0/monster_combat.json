@@ -5,7 +5,7 @@
     "moves": [
       { "id": "EBB", "intents": ["ATTACK", "DEFEND"], "damage": 22, "damageAsc": 26, "block": 33 },
       { "id": "EYE_LASERS", "intents": ["ATTACK"], "damage": 11, "damageAsc": 12, "hits": 2 },
-      { "id": "INCREASING_INTENSITY", "intents": ["STATUS", "BUFF"], "powers": [{ "id": "STRENGTH_POWER", "value": 0, "valueAsc": 1 }] }
+      { "id": "INCREASING_INTENSITY", "intents": ["STATUS", "BUFF"], "powers": [{ "id": "STRENGTH_POWER", "value": 1, "valueAsc": 2 }] }
     ]
   },
   "architect": {
@@ -23,7 +23,7 @@
   "axe_ruby_raider": {
     "hp": { "min": 20, "max": 22, "minAsc": 21, "maxAsc": 23 },
     "moves": [
-      { "id": "SWING_", "intents": ["ATTACK", "DEFEND"], "damage": 5, "damageAsc": 6, "block": 5, "blockAsc": 6 },
+      { "id": "SWING", "intents": ["ATTACK", "DEFEND"], "damage": 5, "damageAsc": 6, "block": 5, "blockAsc": 6 },
       { "id": "BIG_SWING", "intents": ["ATTACK"], "damage": 12, "damageAsc": 13 }
     ]
   },
@@ -104,7 +104,6 @@
     "moves": [
       { "id": "SLEEP", "intents": ["SLEEP"] },
       { "id": "WAKE", "intents": ["BUFF"], "powers": [{ "id": "STRENGTH_POWER" }] },
-      { "id": "SLEEP_MOVE_", "intents": ["SLEEP"] },
       { "id": "SLASHES", "intents": ["ATTACK"], "damage": 13, "damageAsc": 15 }
     ]
   },
@@ -136,7 +135,7 @@
     ]
   },
   "ceremonial_beast": {
-    "hp": { "min": 30, "minAsc": 0 },
+    "hp": { "min": 252, "minAsc": 262 },
     "moves": [
       { "id": "STAMP", "intents": ["BUFF"], "powers": [{ "id": "PLOW_POWER", "value": 150, "valueAsc": 160 }] },
       { "id": "PLOW", "intents": ["ATTACK", "BUFF"], "damage": 18, "damageAsc": 20, "powers": [{ "id": "PLOW_POWER" }, { "id": "STRENGTH_POWER" }] },
@@ -187,7 +186,6 @@
     "moves": [
       { "id": "CHARGE_UP", "intents": ["BUFF"], "powers": [{ "id": "STRENGTH_POWER" }] },
       { "id": "REPEATER_BLAST", "intents": ["ATTACK", "BUFF"], "damage": 7, "damageAsc": 8, "powers": [{ "id": "STRENGTH_POWER" }] },
-      { "id": "REPEATER_BLAST_MOVE_", "intents": ["ATTACK", "BUFF"], "damage": 7, "damageAsc": 8, "powers": [{ "id": "STRENGTH_POWER" }] },
       { "id": "EXPEL", "intents": ["ATTACK"], "damage": 5, "damageAsc": 6, "hits": 2 }
     ]
   },
@@ -369,7 +367,6 @@
     "startingPowers": ["VITAL_SPARK_POWER"],
     "moves": [
       { "id": "JAB", "intents": ["ATTACK"], "damage": 15, "damageAsc": 17 },
-      { "id": "JAB_MOVE_", "intents": ["ATTACK"], "damage": 15, "damageAsc": 17 },
       { "id": "WHIRLWIND", "intents": ["ATTACK"], "damage": 5, "damageAsc": 6, "hits": 3 },
       { "id": "PULSATE", "intents": ["ATTACK", "DEBUFF", "BUFF"], "damage": 8, "damageAsc": 10, "powers": [{ "id": "VULNERABLE_POWER" }, { "id": "VITAL_SPARK_POWER" }] }
     ]
@@ -411,7 +408,7 @@
     ]
   },
   "lagavulin_matriarch": {
-    "hp": { "min": 22, "minAsc": 0 },
+    "hp": { "min": 222, "minAsc": 233 },
     "moves": [
       { "id": "SLEEP", "intents": ["SLEEP"] },
       { "id": "SLASH", "intents": ["ATTACK"], "damage": 19, "damageAsc": 21 },
@@ -605,9 +602,8 @@
     "moves": [
       { "id": "CALCULATING", "intents": ["ATTACK"], "damage": 3, "damageAsc": 4 },
       { "id": "PRECISE_SMASH", "intents": ["ATTACK"], "damage": 18, "damageAsc": 20 },
-      { "id": "PRECISE_SMASH_MOVE_", "intents": ["ATTACK"], "damage": 18, "damageAsc": 20 },
       { "id": "CHARGE_UP", "intents": ["BUFF"], "powers": [{ "id": "STRENGTH_POWER", "value": 2, "valueAsc": 3 }] },
-      { "id": "ROCKET_CLAW", "intents": ["ATTACK"], "damage": 5, "damageAsc": 0 },
+      { "id": "ROCKET_CLAW", "intents": ["ATTACK"], "damage": 31, "damageAsc": 35 },
       { "id": "RECHARGE", "intents": ["SLEEP"] }
     ]
   },
@@ -655,7 +651,6 @@
     "startingPowers": ["HARDENED_SHELL_POWER"],
     "moves": [
       { "id": "ZOOM", "intents": ["ATTACK"], "damage": 14, "damageAsc": 16 },
-      { "id": "ZOOM_MOVE_", "intents": ["ATTACK"], "damage": 14, "damageAsc": 16 },
       { "id": "INERTIA", "intents": ["ATTACK", "BUFF"], "damage": 9, "damageAsc": 11, "powers": [{ "id": "STRENGTH_POWER", "value": 2, "valueAsc": 4 }] },
       { "id": "PIERCING_STABS", "intents": ["ATTACK"], "damage": 7, "damageAsc": 8, "hits": 2 }
     ]
@@ -810,11 +805,10 @@
     ]
   },
   "the_insatiable": {
-    "hp": { "min": 20, "minAsc": 0 },
+    "hp": { "min": 321, "minAsc": 341 },
     "moves": [
       { "id": "LIQUIFY_GROUND", "intents": ["BUFF", "STATUS"], "powers": [{ "id": "SANDPIT_POWER", "value": 3 }] },
       { "id": "THRASH", "intents": ["ATTACK"], "damage": 8, "damageAsc": 9, "hits": 2 },
-      { "id": "THRASH_MOVE_", "intents": ["ATTACK"], "damage": 8, "damageAsc": 9, "hits": 2 },
       { "id": "LUNGING_BITE", "intents": ["ATTACK"], "damage": 28, "damageAsc": 31 },
       { "id": "SALIVATE", "intents": ["BUFF"], "powers": [{ "id": "STRENGTH_POWER", "value": 2, "valueAsc": 3 }] }
     ]
@@ -859,8 +853,8 @@
     "hp": { "min": 199, "minAsc": 211 },
     "startingPowers": ["MINION_POWER"],
     "moves": [
-      { "id": "STRONG_TACKLE", "intents": ["ATTACK"], "damage": 5, "damageAsc": 0 },
-      { "id": "TACKLE_", "intents": ["ATTACK"], "damage": 18, "damageAsc": 22 },
+      { "id": "STRONG_TACKLE", "intents": ["ATTACK"], "damage": 26, "damageAsc": 32 },
+      { "id": "TACKLE", "intents": ["ATTACK"], "damage": 18, "damageAsc": 22 },
       { "id": "BEAM", "intents": ["ATTACK"], "damage": 8, "damageAsc": 8, "hits": 3 }
     ]
   },
@@ -892,7 +886,6 @@
     "hp": { "min": 41, "minAsc": 51 },
     "moves": [
       { "id": "UNLOAD", "intents": ["ATTACK"], "damage": 3, "damageAsc": 4, "hits": 5 },
-      { "id": "UNLOAD_MOVE_", "intents": ["ATTACK"], "damage": 3, "damageAsc": 4, "hits": 5 },
       { "id": "RELOAD", "intents": ["BUFF"], "powers": [{ "id": "STRENGTH_POWER" }] }
     ]
   },
