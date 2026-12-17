@@ -33,13 +33,14 @@ public static class MonsterCombatService
 {
     static readonly IReadOnlyDictionary<string, MonsterCombat> _combat = LoadCombat();
     static readonly IReadOnlyDictionary<string, (string En, string Ja)> _patterns = LoadPatterns();
-    static readonly IReadOnlyDictionary<string, (string En, string Ja)> _manualMoveNames = LoadManualMoveNames();
     static readonly IReadOnlyDictionary<string, string> _engMoves   = LoadLoc("eng.monsters");
     static readonly IReadOnlyDictionary<string, string> _jpnMoves   = LoadLoc("jpn.monsters");
     static readonly IReadOnlyDictionary<string, string> _engIntents = LoadLoc("eng.intents");
     static readonly IReadOnlyDictionary<string, string> _jpnIntents = LoadLoc("jpn.intents");
     static readonly IReadOnlyDictionary<string, string> _engPowers  = LoadLoc("eng.powers");
     static readonly IReadOnlyDictionary<string, string> _jpnPowers  = LoadLoc("jpn.powers");
+    // ローカライズ（_engMoves/_jpnMoves）を参照するので、その後に初期化する
+    static readonly IReadOnlyDictionary<string, (string En, string Ja)> _manualMoveNames = LoadManualMoveNames();
 
     static int? Int(JsonElement obj, string name) =>
         obj.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetInt32() : null;
@@ -112,7 +113,8 @@ public static class MonsterCombatService
 
     /// <summary>
     /// ゲームのローカライズに技名が無いムーブの手動名（monster_move_patterns.json の <c>moveNames</c>）。
-    /// キーは <c>{monster}.{MOVE}</c>。
+    /// キーは <c>{monster}.{MOVE}</c>。値は独自訳の <c>{ja,en}</c> か、公式訳が別キーにある場合の
+    /// <c>{"loc": "FOGMOG.moves.SWIPE"}</c>（monsters.json の <c>{loc}.title</c> を実行時に引く。公式テキストを写さないため）。
     /// </summary>
     static IReadOnlyDictionary<string, (string En, string Ja)> LoadManualMoveNames()
     {
@@ -128,8 +130,17 @@ public static class MonsterCombatService
             if (!prop.Value.TryGetProperty("moveNames", out var names) || names.ValueKind != JsonValueKind.Object) continue;
             foreach (var mv in names.EnumerateObject())
             {
-                var en = mv.Value.TryGetProperty("en", out var e) ? e.GetString() ?? "" : "";
-                var ja = mv.Value.TryGetProperty("ja", out var j) ? j.GetString() ?? "" : "";
+                string en, ja;
+                if (mv.Value.TryGetProperty("loc", out var loc) && loc.GetString() is { } key)
+                {
+                    en = _engMoves.TryGetValue($"{key}.title", out var le) ? le : "";
+                    ja = _jpnMoves.TryGetValue($"{key}.title", out var lj) ? lj : "";
+                }
+                else
+                {
+                    en = mv.Value.TryGetProperty("en", out var e) ? e.GetString() ?? "" : "";
+                    ja = mv.Value.TryGetProperty("ja", out var j) ? j.GetString() ?? "" : "";
+                }
                 result[$"{prop.Name}.{mv.Name}"] = (en, ja);
             }
         }

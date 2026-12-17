@@ -49815,7 +49815,7 @@
         {
           "id": "SLICE",
           "nameEn": "Slice",
-          "nameJa": "切り裂き",
+          "nameJa": "スライス",
           "intents": [
             [
               "ATTACK",
@@ -49971,7 +49971,7 @@
                     "condition": "後列の個体"
                   },
                   {
-                    "name": "切り裂き",
+                    "name": "スライス",
                     "percent": null,
                     "tags": [],
                     "condition": "前列の個体"
@@ -49995,7 +49995,7 @@
               },
               {
                 "type": "move",
-                "name": "切り裂き",
+                "name": "スライス",
                 "intents": [
                   "ATTACK",
                   "DEFEND"

@@ -83,6 +83,11 @@ public struct MonsterCombatDatabase: Sendable {
         }
         parents = par
 
+        engMoves = CardDatabase.loadStringDict(store, "localization/eng/monsters.json")
+        jpnMoves = CardDatabase.loadStringDict(store, "localization/jpn/monsters.json")
+
+        // 値は独自訳の {ja,en} か、公式訳が別キーにある場合の {"loc": "FOGMOG.moves.SWIPE"}
+        // （monsters.json の `{loc}.title` を引く。公式テキストを写さないため）。
         var manual: [String: (en: String, ja: String)] = [:]
         if let data = store.unversionedData("monster_move_patterns.json"),
            let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
@@ -90,14 +95,16 @@ public struct MonsterCombatDatabase: Sendable {
                 guard let names = (value as? [String: Any])?["moveNames"] as? [String: Any] else { continue }
                 for (mid, nv) in names {
                     let n = nv as? [String: Any]
-                    manual["\(id).\(mid)"] = (n?["en"] as? String ?? "", n?["ja"] as? String ?? "")
+                    if let key = n?["loc"] as? String {
+                        manual["\(id).\(mid)"] = (engMoves["\(key).title"] ?? "", jpnMoves["\(key).title"] ?? "")
+                    } else {
+                        manual["\(id).\(mid)"] = (n?["en"] as? String ?? "", n?["ja"] as? String ?? "")
+                    }
                 }
             }
         }
         manualMoveNames = manual
 
-        engMoves = CardDatabase.loadStringDict(store, "localization/eng/monsters.json")
-        jpnMoves = CardDatabase.loadStringDict(store, "localization/jpn/monsters.json")
         engIntents = CardDatabase.loadStringDict(store, "localization/eng/intents.json")
         jpnIntents = CardDatabase.loadStringDict(store, "localization/jpn/intents.json")
         engPowers = CardDatabase.loadStringDict(store, "localization/eng/powers.json")

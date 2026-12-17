@@ -258,8 +258,9 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
   `patternEn`/`patternJa`（自然文の補足。`MonsterCombatService.GetMovePattern` が読む）、
   `labels`（`monster_move_graph.json` のヒント文字列 → `{ja,en}` の文言）、
   `triggers`（`unreachable` のステート → それが起きる条件 `{ja,en}`）、`ignore`（表示しない未使用ステート）、
-  `moveNames`（ゲームのローカライズに技名が無いムーブ → `{ja,en}`。図鑑で隠される内部ムーブなど。公式名が別キーにあるものは
-  それを写し、無いものは独自訳。`MonsterCombatService.GetMoveName` と MemomemoSts2 の取り込みがローカライズの次に参照）を持つ。
+  `moveNames`（ゲームのローカライズに技名が無いムーブ。図鑑で隠される内部ムーブなど。公式名が別キーにあるものは
+  `{"loc": "FOGMOG.moves.SWIPE"}` でそのキーを指し、読む側が `monsters.json` の `{loc}.title` を引く＝**公式テキストは写さない**
+  （本ファイルは自作テキストとして配布ビルドにも埋め込むため）。無いものは独自訳の `{ja,en}`。`MonsterCombatService.GetMoveName` と MemomemoSts2 の取り込みがローカライズの次に参照）を持つ。
   遷移そのものは自動抽出なので、ここに書くのは条件の意味とステートマシン外のフェーズ移行だけ
 
 **ローカライゼーション JSON（バージョン管理 = `Resources/{version}/localization/{eng,jpn}/`）**
