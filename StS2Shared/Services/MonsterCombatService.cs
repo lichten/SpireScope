@@ -33,6 +33,7 @@ public static class MonsterCombatService
 {
     static readonly IReadOnlyDictionary<string, MonsterCombat> _combat = LoadCombat();
     static readonly IReadOnlyDictionary<string, (string En, string Ja)> _patterns = LoadPatterns();
+    static readonly IReadOnlyDictionary<string, (string En, string Ja)> _manualMoveNames = LoadManualMoveNames();
     static readonly IReadOnlyDictionary<string, string> _engMoves   = LoadLoc("eng.monsters");
     static readonly IReadOnlyDictionary<string, string> _jpnMoves   = LoadLoc("jpn.monsters");
     static readonly IReadOnlyDictionary<string, string> _engIntents = LoadLoc("eng.intents");
@@ -109,6 +110,32 @@ public static class MonsterCombatService
         return result;
     }
 
+    /// <summary>
+    /// ゲームのローカライズに技名が無いムーブの手動名（monster_move_patterns.json の <c>moveNames</c>）。
+    /// キーは <c>{monster}.{MOVE}</c>。
+    /// </summary>
+    static IReadOnlyDictionary<string, (string En, string Ja)> LoadManualMoveNames()
+    {
+        var asm = Assembly.GetExecutingAssembly();
+        var result = new Dictionary<string, (string, string)>(StringComparer.OrdinalIgnoreCase);
+        var name = asm.GetManifestResourceNames()
+            .FirstOrDefault(n => n.EndsWith(".Resources.monster_move_patterns.json", StringComparison.Ordinal));
+        if (name is null) return result;
+        using var stream = asm.GetManifestResourceStream(name)!;
+        var doc = JsonDocument.Parse(stream);
+        foreach (var prop in doc.RootElement.EnumerateObject())
+        {
+            if (!prop.Value.TryGetProperty("moveNames", out var names) || names.ValueKind != JsonValueKind.Object) continue;
+            foreach (var mv in names.EnumerateObject())
+            {
+                var en = mv.Value.TryGetProperty("en", out var e) ? e.GetString() ?? "" : "";
+                var ja = mv.Value.TryGetProperty("ja", out var j) ? j.GetString() ?? "" : "";
+                result[$"{prop.Name}.{mv.Name}"] = (en, ja);
+            }
+        }
+        return result;
+    }
+
     static IReadOnlyDictionary<string, string> LoadLoc(string suffix)
     {
         var asm = Assembly.GetExecutingAssembly();
@@ -134,12 +161,20 @@ public static class MonsterCombatService
     public static (string En, string Ja)? GetMovePattern(string dirName) =>
         _patterns.TryGetValue(dirName, out var p) ? p : null;
 
-    /// <summary>ムーブの表示名。monsters.json の <c>{MONSTER}.moves.{MOVE}.title</c>。</summary>
+    /// <summary>
+    /// ムーブの表示名。monsters.json の <c>{MONSTER}.moves.{MOVE}.title</c>、無ければ手動名（<c>moveNames</c>）。
+    /// </summary>
     public static string GetMoveName(string dirName, string moveId, bool japanese = false)
     {
         var key = $"{dirName.ToUpperInvariant()}.moves.{moveId}.title";
         var dict = japanese ? _jpnMoves : _engMoves;
-        return dict.TryGetValue(key, out var v) && v.Length > 0 ? v : TitleCase(moveId);
+        if (dict.TryGetValue(key, out var v) && v.Length > 0) return v;
+        if (_manualMoveNames.TryGetValue($"{dirName}.{moveId}", out var m))
+        {
+            var manual = japanese ? m.Ja : m.En;
+            if (manual.Length > 0) return manual;
+        }
+        return TitleCase(moveId);
     }
 
     /// <summary>インテント種別の表示名。intents.json の <c>{CATEGORY}.title</c>（例 ATTACK→Aggressive）。</summary>

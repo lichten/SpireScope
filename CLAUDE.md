@@ -224,9 +224,12 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
 **モンスター戦闘 JSON（card-type-extractor 生成、`Resources/{version}/`）**
 - `monster_combat.json` — モンスターの HP・ムーブ・インテント種別・ダメージ/ブロック値・開始パワー。
   各 `Models.Monsters` クラスの IL から抽出する（spirecodex.com/encounter 相当のデータ）。
-  - HP: `get_MinInitialHp`/`get_MaxInitialHp`（`AscensionHelper.GetValueIfAscension(level, asc, base)` の ldc.i4 列で base=末尾・asc=中間、または単一 ldc=base）
+  - HP: `get_MinInitialHp`/`get_MaxInitialHp`（`AscensionHelper.GetValueIfAscension(level, asc, base)` の呼び出し直前の ldc.i4 列で base=末尾・asc=中間、または単一 ldc=base。
+    呼び出し後の補正項（ドレッドモードの `+ IsDread ? n : 0`）は見ない）
   - ムーブ: `GenerateMoveStateMachine()` の `new MoveState("X_MOVE", Cb, new 〇〇Intent(dmg[,hits]), ...)`。
-    `ldstr` の id から `_MOVE`/末尾数字を剥がす（ローカライズ `monsters.json` の `{ID}.moves.{KEY}` と一致）。
+    `ldstr` の id から `_MOVE` と連番（`THRASH2`・`TACKLE_3`・`JAB_MOVE_2`＝同じ技の 2 個目以降のステート）を剥がす
+    （`MonsterMoveGraph.MoveId`。ローカライズ `monsters.json` の `{ID}.moves.{KEY}` と一致。ゲームの図鑑
+    `GenerateBestiaryMoveList` も連番付きを重複として扱う）。
     インテント種別は MoveState ctor 引数の `newobj`（Single/MultiAttackIntent→ATTACK, Buff/Defend/Debuff/Stun…）
   - ダメージ/連撃: attack intent ctor 引数（getter or リテラル）。ブロック/付与パワー: ムーブ本体（async → 入れ子 `<Cb>d__N.MoveNext`）の `GainBlock` / `PowerCmd.Apply<Power>`
   - 開始パワー: `AfterAddedToRoom`（async）の `PowerCmd.Apply<Power>` 総称引数
@@ -249,7 +252,9 @@ dotnet run --project ctex-to-png -- monsters                     # 5.（Web サ�
 - `monster_move_patterns.json`（**手動管理**・バージョン非依存 = `Resources/` 直下）— 行動パターンの手動注記。モンスター id ごとに
   `patternEn`/`patternJa`（自然文の補足。`MonsterCombatService.GetMovePattern` が読む）、
   `labels`（`monster_move_graph.json` のヒント文字列 → `{ja,en}` の文言）、
-  `triggers`（`unreachable` のステート → それが起きる条件 `{ja,en}`）、`ignore`（表示しない未使用ステート）を持つ。
+  `triggers`（`unreachable` のステート → それが起きる条件 `{ja,en}`）、`ignore`（表示しない未使用ステート）、
+  `moveNames`（ゲームのローカライズに技名が無いムーブ → `{ja,en}`。図鑑で隠される内部ムーブなど。公式名が別キーにあるものは
+  それを写し、無いものは独自訳。`MonsterCombatService.GetMoveName` と MemomemoSts2 の取り込みがローカライズの次に参照）を持つ。
   遷移そのものは自動抽出なので、ここに書くのは条件の意味とステートマシン外のフェーズ移行だけ
 
 **ローカライゼーション JSON（バージョン管理 = `Resources/{version}/localization/{eng,jpn}/`）**

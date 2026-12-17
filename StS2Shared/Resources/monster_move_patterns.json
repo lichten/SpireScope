@@ -166,6 +166,16 @@
         "ja": "アマルガムが倒された後",
         "en": "After the Amalgam has died"
       }
+    },
+    "moveNames": {
+      "PUPPET_STRINGS": {
+        "ja": "操り糸",
+        "en": "Puppet Strings"
+      },
+      "ENRAGE": {
+        "ja": "激怒",
+        "en": "Enrage"
+      }
     }
   },
   "two_tailed_rat": {
@@ -291,6 +301,12 @@
       "Creature Monster IsFront 0 ceq": {
         "ja": "後列の個体",
         "en": "The back individual"
+      }
+    },
+    "moveNames": {
+      "SLICE": {
+        "ja": "切り裂き",
+        "en": "Slice"
       }
     }
   },
@@ -422,6 +438,12 @@
         "ja": "HP が初めて150以下になったとき（「すき込み」。スタン後は第2段階の行動に移る）",
         "en": "The first time its HP reaches 150 or below (Plow): it is Stunned, then moves to its second phase"
       }
+    },
+    "moveNames": {
+      "STUN": {
+        "ja": "スタン",
+        "en": "Stunned"
+      }
     }
   },
   "terror_eel": {
@@ -429,6 +451,12 @@
       "STUN": {
         "ja": "HP が初めて50%以下になったとき（「悲鳴」）",
         "en": "The first time its HP reaches 50% or below (Shriek)"
+      }
+    },
+    "moveNames": {
+      "STUN": {
+        "ja": "スタン",
+        "en": "Stunned"
       }
     }
   },
@@ -458,5 +486,65 @@
     "ignore": [
       "PRECISE_SMASH_MOVE_2"
     ]
+  },
+  "axe_ruby_raider": {
+    "moveNames": {
+      "SWING": {
+        "ja": "スイング",
+        "en": "Swing"
+      }
+    }
+  },
+  "fogmog": {
+    "moveNames": {
+      "SWIPE_RANDOM": {
+        "ja": "痛撃",
+        "en": "Thwack"
+      },
+      "HEADBUTT": {
+        "ja": "頭突き",
+        "en": "Headbutt"
+      }
+    }
+  },
+  "fuzzy_wurm_crawler": {
+    "moveNames": {
+      "FIRST_ACID_GOOP": {
+        "ja": "酸の粘液",
+        "en": "Acid Goop"
+      }
+    }
+  },
+  "globe_head": {
+    "moveNames": {
+      "GALVANIC_BURST": {
+        "ja": "ガルバニックバースト",
+        "en": "Galvanic Burst"
+      }
+    }
+  },
+  "magi_knight": {
+    "moveNames": {
+      "PREP": {
+        "ja": "準備",
+        "en": "Prep"
+      }
+    }
+  },
+  "slimed_berserker": {
+    "moveNames": {
+      "SMOTHER": {
+        "ja": "窒息",
+        "en": "Smother"
+      }
+    }
+  },
+  "torch_head_amalgam": {
+    "moveNames": {
+      "TACKLE": {
+        "ja": "タックル",
+        "en": "Tackle"
+      }
+    }
   }
 }

@@ -60,12 +60,12 @@
     "states": {
       "SWING_1": {
         "type": "move",
-        "move": "SWING_",
+        "move": "SWING",
         "next": "SWING_2"
       },
       "SWING_2": {
         "type": "move",
-        "move": "SWING_",
+        "move": "SWING",
         "next": "BIG_SWING"
       },
       "BIG_SWING": {
@@ -294,7 +294,7 @@
       },
       "SLEEP_MOVE_2": {
         "type": "move",
-        "move": "SLEEP_MOVE_",
+        "move": "SLEEP",
         "next": "SLASHES"
       },
       "SLASHES": {
@@ -551,7 +551,7 @@
       },
       "REPEATER_BLAST_MOVE_2": {
         "type": "move",
-        "move": "REPEATER_BLAST_MOVE_",
+        "move": "REPEATER_BLAST",
         "next": "EXPEL"
       },
       "EXPEL": {
@@ -1352,7 +1352,7 @@
       },
       "JAB_MOVE_2": {
         "type": "move",
-        "move": "JAB_MOVE_",
+        "move": "JAB",
         "next": "WHIRLWIND"
       },
       "WHIRLWIND": {
@@ -2290,7 +2290,7 @@
       },
       "PRECISE_SMASH_MOVE_2": {
         "type": "move",
-        "move": "PRECISE_SMASH_MOVE_"
+        "move": "PRECISE_SMASH"
       },
       "CHARGE_UP": {
         "type": "move",
@@ -2459,7 +2459,7 @@
       },
       "ZOOM_MOVE_2": {
         "type": "move",
-        "move": "ZOOM_MOVE_",
+        "move": "ZOOM",
         "next": "INERTIA"
       },
       "INERTIA": {
@@ -3048,7 +3048,7 @@
       },
       "THRASH_MOVE_2": {
         "type": "move",
-        "move": "THRASH_MOVE_",
+        "move": "THRASH",
         "next": "THRASH"
       },
       "LUNGING_BITE": {
@@ -3219,7 +3219,7 @@
       },
       "TACKLE_2": {
         "type": "move",
-        "move": "TACKLE_",
+        "move": "TACKLE",
         "next": "BEAM"
       },
       "BEAM": {
@@ -3229,12 +3229,12 @@
       },
       "TACKLE_3": {
         "type": "move",
-        "move": "TACKLE_",
+        "move": "TACKLE",
         "next": "TACKLE_4"
       },
       "TACKLE_4": {
         "type": "move",
-        "move": "TACKLE_",
+        "move": "TACKLE",
         "next": "BEAM"
       }
     }
@@ -3327,7 +3327,7 @@
       },
       "UNLOAD_MOVE_2": {
         "type": "move",
-        "move": "UNLOAD_MOVE_",
+        "move": "UNLOAD",
         "next": "RELOAD"
       },
       "RELOAD": {
