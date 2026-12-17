@@ -4,10 +4,14 @@ import SpireScopeCore
 /// 敵情報（Windows 版 EncounterOverviewForm の SwiftUI 版）。
 /// アクト切替 → Weak/Normal/Elite/Boss 階層のエンカウンター一覧。
 /// 現在 Act は遭遇済みに ✓＋ディム、セーブで確定済みの出現予定ボスに ★＋ハイライト。
+/// 行をクリックするとその場で展開し、モンスターごとの HP・技・行動パターンを出す（EncounterDetailView）。
+/// 未遭遇の出現予定ボスは最初から展開しておく。
 struct EncounterOverviewView: View {
     @Environment(AppModel.self) private var model
     /// nil = 自動（現在 Act）。
     @State private var selectedActId: String?
+    /// 既定の開閉状態（出現予定ボスは開・それ以外は閉）から、ユーザーが切り替えた行。
+    @State private var toggled: Set<String> = []
 
     private var currentActId: String? {
         guard let save = model.save,
@@ -77,10 +81,15 @@ struct EncounterOverviewView: View {
                 if !tier.ids.isEmpty {
                     Section(model.japanese ? tier.ja : tier.en) {
                         ForEach(tier.ids, id: \.self) { encId in
+                            let raw = CardDatabase.rawId(encId)
+                            let isVisited = visited.contains(raw)
+                            let isPredicted = predicted.contains(raw)
                             EncounterRowView(
                                 encId: encId,
-                                visited: visited.contains(CardDatabase.rawId(encId)),
-                                predicted: predicted.contains(CardDatabase.rawId(encId)))
+                                visited: isVisited,
+                                predicted: isPredicted,
+                                expanded: (isPredicted && !isVisited) != toggled.contains(raw),
+                                toggle: { toggled.formSymmetricDifference([raw]) })
                         }
                     }
                 }
@@ -125,21 +134,51 @@ struct EncounterRowView: View {
     let encId: String
     let visited: Bool
     let predicted: Bool
+    let expanded: Bool
+    let toggle: () -> Void
 
     private static let thumb: CGFloat = 40
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            header
+            if expanded {
+                EncounterDetailView(encId: encId)
+                    .padding(.leading, 20)
+                    .padding(.bottom, 6)
+            }
+        }
+        .listRowBackground(predicted ? Color.yellow.opacity(0.15) : nil)
+        .contextMenu { LinkOpener.menu(model.links(kind: "encounter", id: encId)) }
+    }
+
+    private var header: some View {
         HStack(spacing: 6) {
+            // 開閉はボタンにもしておく（キーボード・VoiceOver から操作できるように）
+            Button(action: toggle) {
+                Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(.secondary)
+                    .frame(width: 12)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(model.japanese
+                ? (expanded ? "詳細を閉じる" : "詳細を開く")
+                : (expanded ? "Collapse details" : "Expand details"))
+
             Text(visited ? "✓" : predicted ? "★" : "")
                 .font(.body.bold())
                 .foregroundStyle(visited ? Color.green : Color.orange)
                 .frame(width: 18)
 
+            // 名前クリック = 外部リンク（行のそれ以外は開閉）
             Text(model.encounterDb.encounterName(encId, japanese: model.japanese))
                 .font(predicted && !visited ? .body.bold() : .body)
                 .foregroundStyle(visited ? Color.secondary : predicted ? Color.orange : Color.primary)
-                .frame(width: 200, alignment: .leading)
                 .lineLimit(1)
+                .onTapGesture { LinkOpener.open(model.links(kind: "encounter", id: encId)) }
+                .help(model.japanese ? "クリックでリンクを開く" : "Click to open the link")
+                .frame(width: 200, alignment: .leading)
 
             ForEach(model.monsterDb.encounterMonsterDirs(CardDatabase.rawId(encId)) ?? [], id: \.self) { dir in
                 if let image = ImageCache.image(at: model.assets.monsterImageURL(dir)) {
@@ -157,11 +196,9 @@ struct EncounterRowView: View {
             Spacer()
         }
         .opacity(visited ? 0.55 : 1)
-        .listRowBackground(predicted ? Color.yellow.opacity(0.15) : nil)
         .help(tooltip)
         .contentShape(Rectangle())
-        .onTapGesture { LinkOpener.open(model.links(kind: "encounter", id: encId)) }
-        .contextMenu { LinkOpener.menu(model.links(kind: "encounter", id: encId)) }
+        .onTapGesture(perform: toggle)
     }
 
     private var tooltip: String {

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text;
 using StS2Shared.Models;
 using StS2Shared.Services;
+using SpireScope.Rendering;
 using SpireScope.Services;
 
 namespace SpireScope;
@@ -13,10 +14,16 @@ public partial class EncounterOverviewForm : Form
 
     readonly ToolTip _hoverTip = new() { InitialDelay = 400, ReshowDelay = 100, AutoPopDelay = 8000, ShowAlways = true };
     readonly ContextMenuStrip _linkMenu = new();
-    List<(Rectangle Rect, string Id)> _hitMap = [];
+    /// <summary>クリック領域。Link = 名前（外部リンク）、それ以外の行内 = 展開の開閉。</summary>
+    List<(Rectangle Rect, string Id, bool Link)> _hitMap = [];
     string? _hoveredId;
+    /// <summary>既定の開閉状態（未遭遇の出現予定ボスは開・それ以外は閉）から、ユーザーが切り替えた行（接頭辞除去 ID）。</summary>
+    readonly HashSet<string> _toggled = new(StringComparer.OrdinalIgnoreCase);
 
     const int PadX = 12, PadY = 10, HeaderH = 26, RowH = 46, Thumb = 40, ThumbGap = 4, NameColW = 200, SectionGap = 10;
+    const int ChevronW = 14, DetailIndent = 34, DetailGap = 6;
+    /// <summary>GDI+ の Bitmap が扱える高さの安全側の上限（多数の行を展開したときのガード）。</summary>
+    const int MaxBitmapH = 30000;
 
     public EncounterOverviewForm()
     {
@@ -147,12 +154,33 @@ public partial class EncounterOverviewForm : Form
             ("ボス",     "Boss",   boss),
         ];
 
+        // 展開中の行は高さが可変なので、先に展開部の高さを計測してから全体の高さを決める
+        bool IsExpanded(string encId)
+        {
+            var raw = ToRaw(encId);
+            bool byDefault = predicted.Contains(raw) && !visited.Contains(raw);
+            return byDefault != _toggled.Contains(raw);
+        }
+        int detailW = Math.Max(120, w - 2 * PadX - DetailIndent);
+        var detailH = new Dictionary<string, int>();
+        using (var scratch = new Bitmap(1, 1))
+        using (var mg = Graphics.FromImage(scratch))
+        {
+            mg.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+            foreach (var t in tiers)
+                foreach (var encId in t.Ids)
+                    if (IsExpanded(encId))
+                        detailH[encId] = MonsterPatternRenderer.Render(mg, ToRaw(encId),
+                            new Rectangle(0, 0, detailW, 0), ja, draw: false) + DetailGap;
+        }
+
         int totalH = PadY + HeaderH; // Act タイトル分
         foreach (var t in tiers)
-            if (t.Ids.Count > 0) totalH += HeaderH + t.Ids.Count * RowH + SectionGap;
+            if (t.Ids.Count > 0)
+                totalH += HeaderH + t.Ids.Sum(id => RowH + detailH.GetValueOrDefault(id)) + SectionGap;
         totalH += PadY;
 
-        var bmp = new Bitmap(w, Math.Max(totalH, 1));
+        var bmp = new Bitmap(w, Math.Clamp(totalH, 1, MaxBitmapH));
         using var g = Graphics.FromImage(bmp);
         g.Clear(SystemColors.Control);
         g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
@@ -182,11 +210,17 @@ public partial class EncounterOverviewForm : Form
             foreach (var encId in ids)
             {
                 var rect = new Rectangle(PadX, y, w - 2 * PadX, RowH);
-                DrawEncounterRow(g, encId, rect, ja, visited.Contains(ToRaw(encId)),
-                    predicted.Contains(ToRaw(encId)),
+                bool expanded = detailH.TryGetValue(encId, out int dh);
+                var nameRect = DrawEncounterRow(g, encId, rect, ja, visited.Contains(ToRaw(encId)),
+                    predicted.Contains(ToRaw(encId)), expanded, dh,
                     nameFont, nameBrush, grayBrush, checkBrush, rowPen);
-                _hitMap.Add((rect, encId));
-                y += RowH;
+                // 名前 = 外部リンク（先に登録して優先）、行のそれ以外 = 開閉
+                _hitMap.Add((nameRect, encId, true));
+                _hitMap.Add((rect, encId, false));
+                if (expanded)
+                    MonsterPatternRenderer.Render(g, ToRaw(encId),
+                        new Rectangle(PadX + DetailIndent, y + RowH, detailW, 0), ja, draw: true);
+                y += RowH + dh;
             }
             y += SectionGap;
         }
@@ -194,19 +228,28 @@ public partial class EncounterOverviewForm : Form
         return bmp;
     }
 
-    void DrawEncounterRow(Graphics g, string encId, Rectangle rect, bool ja, bool visited, bool predicted,
+    /// <summary>
+    /// エンカウンター行（見出し部）を描き、名前の矩形（外部リンクのクリック領域）を返す。
+    /// <paramref name="detailH"/> は展開部の高さ（ハイライト背景と区切り線を展開部の下まで伸ばす）。
+    /// </summary>
+    Rectangle DrawEncounterRow(Graphics g, string encId, Rectangle rect, bool ja, bool visited, bool predicted,
+        bool expanded, int detailH,
         Font nameFont, Brush nameBrush, Brush grayBrush, Brush checkBrush, Pen rowPen)
     {
         // 遭遇予定ボスのハイライト背景（最背面。遭遇済みなら後段のディムで落ち着く）。
         if (predicted)
         {
             using var hi = new SolidBrush(Color.FromArgb(255, 250, 224));
-            g.FillRectangle(hi, rect);
+            g.FillRectangle(hi, new Rectangle(rect.X, rect.Y, rect.Width, rect.Height + detailH));
         }
+
+        // 開閉マーク
+        using (var chevFont = new Font("Segoe UI", 8f))
+            g.DrawString(expanded ? "▼" : "▶", chevFont, grayBrush, new PointF(rect.X, rect.Y + (rect.Height - 14) / 2));
 
         // 名前
         var name = EncounterDatabaseService.GetEncounterName(encId, ja);
-        int textX = rect.X + 20;
+        int textX = rect.X + ChevronW + 20;
         using var fmt = new StringFormat
         {
             LineAlignment = StringAlignment.Center,
@@ -218,6 +261,8 @@ public partial class EncounterOverviewForm : Form
         Brush nb = visited ? grayBrush : (predicted ? predictedBrush : nameBrush);
         g.DrawString(name, predictedFont ?? nameFont, nb,
             new RectangleF(textX, rect.Y, NameColW, rect.Height), fmt);
+        int nameW = Math.Min(NameColW, (int)Math.Ceiling(g.MeasureString(name, predictedFont ?? nameFont).Width));
+        var nameRect = new Rectangle(textX, rect.Y + (rect.Height - 20) / 2, nameW, 20);
 
         // モンスターサムネ
         int mx = textX + NameColW + 6;
@@ -258,17 +303,18 @@ public partial class EncounterOverviewForm : Form
             using var dim = new SolidBrush(Color.FromArgb(95, 245, 245, 245));
             g.FillRectangle(dim, rect);
             using var checkFont = new Font("Segoe UI", 11f, FontStyle.Bold);
-            g.DrawString("✓", checkFont, checkBrush, new PointF(rect.X, rect.Y + (rect.Height - 20) / 2));
+            g.DrawString("✓", checkFont, checkBrush, new PointF(rect.X + ChevronW, rect.Y + (rect.Height - 20) / 2));
         }
         else if (predicted)
         {
             // 未遭遇の遭遇予定ボスは左端（✓ と同位置）に ★。
             using var starFont = new Font("Segoe UI", 11f, FontStyle.Bold);
-            g.DrawString("★", starFont, predictedBrush, new PointF(rect.X, rect.Y + (rect.Height - 20) / 2));
+            g.DrawString("★", starFont, predictedBrush, new PointF(rect.X + ChevronW, rect.Y + (rect.Height - 20) / 2));
         }
 
-        // 行区切り
-        g.DrawLine(rowPen, rect.Left, rect.Bottom, rect.Right, rect.Bottom);
+        // 行区切り（展開部の下）
+        g.DrawLine(rowPen, rect.Left, rect.Bottom + detailH, rect.Right, rect.Bottom + detailH);
+        return nameRect;
     }
 
     string BuildTooltip(string encId, bool ja)
@@ -281,14 +327,24 @@ public partial class EncounterOverviewForm : Form
         return sb.ToString().Trim();
     }
 
+    /// <summary>ツールチップ。名前の上では外部リンク、行のそれ以外では開閉であることを添える。</summary>
+    string BuildTooltip(string encId, bool ja, bool link)
+    {
+        var hint = link
+            ? (ja ? "クリックでリンクを開く" : "Click to open the link")
+            : (ja ? "クリックで HP・技・行動パターンを開閉" : "Click to show or hide HP, moves and move pattern");
+        return BuildTooltip(encId, ja) + Environment.NewLine + hint;
+    }
+
     void OnPictureBoxMouseMove(object? sender, MouseEventArgs e)
     {
         var hit = _hitMap.FirstOrDefault(h => h.Rect.Contains(e.Location));
         _pictureBox.Cursor = hit.Id is not null ? Cursors.Hand : Cursors.Default;
-        if (hit.Id == _hoveredId) return;
-        _hoveredId = hit.Id;
+        var key = hit.Id is null ? null : hit.Id + (hit.Link ? "|link" : "|row");
+        if (key == _hoveredId) return;
+        _hoveredId = key;
         if (hit.Id is null) { _hoverTip.Hide(_pictureBox); return; }
-        _hoverTip.Show(BuildTooltip(hit.Id, AppLanguage.IsJapanese), _pictureBox, e.X + 16, e.Y + 16);
+        _hoverTip.Show(BuildTooltip(hit.Id, AppLanguage.IsJapanese, hit.Link), _pictureBox, e.X + 16, e.Y + 16);
     }
 
     void OnPictureBoxClick(object? sender, MouseEventArgs e)
@@ -296,6 +352,17 @@ public partial class EncounterOverviewForm : Form
         if (e.Button != MouseButtons.Left) return;
         var hit = _hitMap.FirstOrDefault(h => h.Rect.Contains(e.Location));
         if (hit.Id is null) return;
+
+        if (!hit.Link)
+        {
+            // 行クリック = 展開の開閉（既定状態からの反転を記録する）
+            var raw = ToRaw(hit.Id);
+            if (!_toggled.Remove(raw)) _toggled.Add(raw);
+            _hoverTip.Hide(_pictureBox);
+            _hoveredId = null;
+            Recompose();
+            return;
+        }
 
         var links = SiteLinkService.BuildLinks(UrlTemplateService.Load(), "encounter", hit.Id);
         if (links.Count == 0) return;

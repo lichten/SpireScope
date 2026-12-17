@@ -152,4 +152,73 @@ import Testing
             #expect(odds.elite >= odds.normal)
         }
     }
+
+    /// モンスターの戦闘データと行動パターン（MonsterCombatService / MonsterMovePatternService）。
+    @Test func monstersMatchCSharp() throws {
+        let monsters = try #require(Self.golden["monsters"] as? [String: Any])
+        #expect(monsters.count > 100)
+        let store = try ResourceStore()
+        let combat = MonsterCombatDatabase(store: store)
+        let patterns = MovePatternDatabase(store: store, combat: combat)
+        #expect(Set(combat.allIds) == Set(monsters.keys))
+        var mismatches: [String] = []
+
+        func opt(_ v: Any?) -> Any { v ?? NSNull() }
+        func pattern(_ id: String, _ ja: Bool) -> NSDictionary {
+            guard let v = patterns.build(id, japanese: ja) else { return [:] }
+            return [
+                "note": opt(v.note), "hasRandom": v.hasRandom,
+                "lines": v.lines.map { l in
+                    [
+                        "kind": l.kind, "label": l.label,
+                        "items": l.items.map { i in
+                            [
+                                "type": i.type, "name": opt(i.name), "intents": i.intents, "once": i.once,
+                                "options": i.options.map { o in
+                                    ["name": o.name, "percent": opt(o.percent), "tags": o.tags,
+                                     "condition": opt(o.condition)] as NSDictionary
+                                },
+                            ] as NSDictionary
+                        },
+                    ] as NSDictionary
+                },
+            ]
+        }
+
+        for (id, value) in monsters {
+            guard let g = value as? [String: Any], let c = combat.get(id) else {
+                mismatches.append("\(id): missing")
+                continue
+            }
+            let hp: Any = c.hp.map { [opt($0.min), opt($0.max), opt($0.minAsc), opt($0.maxAsc)] as NSArray } ?? NSNull()
+            let actual: NSDictionary = [
+                "hp": hp,
+                "startingPowers": c.startingPowers.map {
+                    [$0, combat.powerName($0, japanese: false), combat.powerName($0, japanese: true)]
+                },
+                "moves": c.moves.map { m in
+                    [
+                        "id": m.id,
+                        "nameEn": combat.moveName(id, m.id, japanese: false),
+                        "nameJa": combat.moveName(id, m.id, japanese: true),
+                        "intents": m.intents.map {
+                            [$0, combat.intentLabel($0, japanese: false), combat.intentLabel($0, japanese: true)]
+                        },
+                        "values": [opt(m.damage), opt(m.damageAsc), opt(m.hits), opt(m.block), opt(m.blockAsc)],
+                        "powers": m.powers.map {
+                            [$0.id, combat.powerName($0.id, japanese: true), opt($0.value), opt($0.valueAsc)]
+                        },
+                    ] as NSDictionary
+                },
+                "patternEn": pattern(id, false),
+                "patternJa": pattern(id, true),
+            ]
+            for key in ["hp", "startingPowers", "moves", "patternEn", "patternJa"] {
+                let a = actual[key] as AnyObject
+                let e = opt(g[key]) as AnyObject
+                if !a.isEqual(e) { mismatches.append("\(id).\(key): swift=\(a) csharp=\(e)") }
+            }
+        }
+        #expect(mismatches.isEmpty, "\(mismatches.prefix(5).joined(separator: "\n"))")
+    }
 }

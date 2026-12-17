@@ -14,6 +14,9 @@ final class AppModel {
     @ObservationIgnored let encounterDb: EncounterDatabase
     @ObservationIgnored let monsterDb: MonsterDatabase
     @ObservationIgnored let encounterActs: [ActEncounters]
+    /// 敵情報の展開表示（HP・技・行動パターン）。
+    @ObservationIgnored let monsterCombat: MonsterCombatDatabase
+    @ObservationIgnored let movePatterns: MovePatternDatabase
     /// 初回セットアップ完了を再起動なしで拾えるよう、reload のたびに再解決する
     /// （CLAUDE.md「アセットディレクトリ参照は遅延解決にする」の教訓）。
     private(set) var assets: AssetStore
@@ -65,6 +68,9 @@ final class AppModel {
             encounterDb = EncounterDatabase(store: store)
             monsterDb = MonsterDatabase(store: store)
             encounterActs = EncounterActService.load(store: store)
+            let combat = MonsterCombatDatabase(store: store)
+            monsterCombat = combat
+            movePatterns = MovePatternDatabase(store: store, combat: combat)
         } catch {
             fatalError("リソース初期化に失敗: \(error)")
         }
