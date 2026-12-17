@@ -197,6 +197,22 @@ if (args.Length > 0 && args[0] == "--dump-type")
     return;
 }
 
+// --- 調査: 指定型（入れ子型を含む）のメソッド IL を逆アセンブル表示 ---
+//   --dump-il <型名> [メソッド名の正規表現]   例: --dump-il Queen "GenerateMoveStateMachine|b__"
+if (args.Length > 1 && args[0] == "--dump-il")
+{
+    MonsterMoveGraph.DumpIl(peReader, mr, args[1], args.Length > 2 ? args[2] : null);
+    return;
+}
+
+// --- 調査: 指定メンバー（メソッド / フィールド）を参照しているメソッドを列挙 ---
+//   --find-callers <メンバー名の正規表現>   例: --find-callers "SetMoveImmediate|set_StartStunned"
+if (args.Length > 1 && args[0] == "--find-callers")
+{
+    MonsterMoveGraph.FindCallers(peReader, mr, args[1]);
+    return;
+}
+
 // --- 調査: UserString トークンを読み取る ---
 if (args.Length > 0 && args[0] == "--read-string")
 {
@@ -1871,6 +1887,22 @@ Console.WriteLine(upgKwOutPath);
             "{\n" + string.Join(",\n", combat.Values) + "\n}\n");
         Console.Error.WriteLine($"Extracted combat data for {combat.Count} monsters.");
         Console.WriteLine(Path.Combine(outDir2, "monster_combat.json"));
+    }
+
+    // ---- monster_move_graph.json（モンスターの行動遷移グラフ）----
+    // GenerateMoveStateMachine の IL を抽象実行して、技ノード間の遷移（固定・乱数分岐・条件分岐）と初手を復元する。
+    // 実装と出力形式は MonsterMoveGraph.cs を参照。ムーブ id は monster_combat.json の moves[].id と対応する。
+    {
+        var (graphJson, graphCount, graphWarnings) = MonsterMoveGraph.Build(peReader, mr, monNs, cls =>
+        {
+            if (cls.StartsWith('<') || cls.Contains("Mock") || cls.Contains("Deprecated")) return null;
+            var id = CamelToUpperSnake(cls).ToLowerInvariant();
+            return monsterIdToKey.ContainsKey(id) ? id : null;
+        });
+        WriteJson(Path.Combine(outDir2, "monster_move_graph.json"), graphJson);
+        foreach (var w in graphWarnings) Console.Error.WriteLine($"WARNING: move graph: {w}");
+        Console.Error.WriteLine($"Extracted move graphs for {graphCount} monsters ({graphWarnings.Count} warnings).");
+        Console.WriteLine(Path.Combine(outDir2, "monster_move_graph.json"));
     }
 
     // ---- event_acts.json ----

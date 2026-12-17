@@ -1,0 +1,3650 @@
+{
+  "aeonglass": {
+    "initial": [
+      {
+        "state": "EBB"
+      }
+    ],
+    "states": {
+      "EBB": {
+        "type": "move",
+        "move": "EBB",
+        "next": "EYE_LASERS"
+      },
+      "EYE_LASERS": {
+        "type": "move",
+        "move": "EYE_LASERS",
+        "next": "INCREASING_INTENSITY"
+      },
+      "INCREASING_INTENSITY": {
+        "type": "move",
+        "move": "INCREASING_INTENSITY",
+        "next": "EBB"
+      }
+    }
+  },
+  "architect": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "assassin_ruby_raider": {
+    "initial": [
+      {
+        "state": "KILLSHOT"
+      }
+    ],
+    "states": {
+      "KILLSHOT": {
+        "type": "move",
+        "move": "KILLSHOT",
+        "next": "KILLSHOT"
+      }
+    }
+  },
+  "axe_ruby_raider": {
+    "initial": [
+      {
+        "state": "SWING_1"
+      }
+    ],
+    "states": {
+      "SWING_1": {
+        "type": "move",
+        "move": "SWING_",
+        "next": "SWING_2"
+      },
+      "SWING_2": {
+        "type": "move",
+        "move": "SWING_",
+        "next": "BIG_SWING"
+      },
+      "BIG_SWING": {
+        "type": "move",
+        "move": "BIG_SWING",
+        "next": "SWING_1"
+      }
+    },
+    "hiddenInBestiary": [
+      "SWING_1",
+      "SWING_2"
+    ]
+  },
+  "axebot": {
+    "initial": [
+      {
+        "state": "BOOT_UP",
+        "when": "_stockOverrideAmount.HasValue"
+      },
+      {
+        "state": "HAMMER_UPPERCUT",
+        "when": "!_stockOverrideAmount.HasValue"
+      }
+    ],
+    "states": {
+      "BOOT_UP": {
+        "type": "move",
+        "move": "BOOT_UP",
+        "next": "HAMMER_UPPERCUT"
+      },
+      "ONE_TWO": {
+        "type": "move",
+        "move": "ONE_TWO",
+        "next": "HAMMER_UPPERCUT"
+      },
+      "HAMMER_UPPERCUT": {
+        "type": "move",
+        "move": "HAMMER_UPPERCUT",
+        "next": "ONE_TWO"
+      }
+    }
+  },
+  "battle_friend_v1": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "battle_friend_v2": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "battle_friend_v3": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "big_dummy": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "bowlbug_egg": {
+    "initial": [
+      {
+        "state": "BITE"
+      }
+    ],
+    "states": {
+      "BITE": {
+        "type": "move",
+        "move": "BITE",
+        "next": "BITE"
+      }
+    }
+  },
+  "bowlbug_nectar": {
+    "initial": [
+      {
+        "state": "THRASH"
+      }
+    ],
+    "states": {
+      "THRASH": {
+        "type": "move",
+        "move": "THRASH",
+        "next": "BUFF"
+      },
+      "BUFF": {
+        "type": "move",
+        "move": "BUFF",
+        "next": "THRASH2"
+      },
+      "THRASH2": {
+        "type": "move",
+        "move": "THRASH",
+        "next": "THRASH2"
+      }
+    }
+  },
+  "bowlbug_rock": {
+    "initial": [
+      {
+        "state": "HEADBUTT"
+      }
+    ],
+    "states": {
+      "HEADBUTT": {
+        "type": "move",
+        "move": "HEADBUTT",
+        "next": "POST_HEADBUTT"
+      },
+      "DIZZY": {
+        "type": "move",
+        "move": "DIZZY",
+        "next": "HEADBUTT"
+      },
+      "POST_HEADBUTT": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "DIZZY",
+            "conditionHint": "IsOffBalance"
+          },
+          {
+            "state": "HEADBUTT",
+            "conditionHint": "IsOffBalance 0 ceq"
+          }
+        ]
+      }
+    }
+  },
+  "bowlbug_silk": {
+    "initial": [
+      {
+        "state": "TOXIC_SPIT"
+      }
+    ],
+    "states": {
+      "THRASH": {
+        "type": "move",
+        "move": "THRASH",
+        "next": "TOXIC_SPIT"
+      },
+      "TOXIC_SPIT": {
+        "type": "move",
+        "move": "TOXIC_SPIT",
+        "next": "THRASH"
+      }
+    }
+  },
+  "brute_ruby_raider": {
+    "initial": [
+      {
+        "state": "BEAT"
+      }
+    ],
+    "states": {
+      "BEAT": {
+        "type": "move",
+        "move": "BEAT",
+        "next": "ROAR"
+      },
+      "ROAR": {
+        "type": "move",
+        "move": "ROAR",
+        "next": "BEAT"
+      }
+    },
+    "hiddenInBestiary": [
+      "ROAR"
+    ]
+  },
+  "bygone_effigy": {
+    "initial": [
+      {
+        "state": "SLEEP"
+      }
+    ],
+    "states": {
+      "SLEEP": {
+        "type": "move",
+        "move": "SLEEP",
+        "next": "WAKE"
+      },
+      "WAKE": {
+        "type": "move",
+        "move": "WAKE",
+        "next": "SLASHES"
+      },
+      "SLEEP_MOVE_2": {
+        "type": "move",
+        "move": "SLEEP_MOVE_",
+        "next": "SLASHES"
+      },
+      "SLASHES": {
+        "type": "move",
+        "move": "SLASHES",
+        "next": "SLASHES"
+      }
+    },
+    "unreachable": [
+      "SLEEP_MOVE_2"
+    ]
+  },
+  "byrdine_monster": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "byrdonis": {
+    "initial": [
+      {
+        "state": "SWOOP"
+      }
+    ],
+    "states": {
+      "PECK": {
+        "type": "move",
+        "move": "PECK",
+        "next": "SWOOP"
+      },
+      "SWOOP": {
+        "type": "move",
+        "move": "SWOOP",
+        "next": "PECK"
+      }
+    }
+  },
+  "byrdpip": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "calcified_cultist": {
+    "initial": [
+      {
+        "state": "INCANTATION"
+      }
+    ],
+    "states": {
+      "INCANTATION": {
+        "type": "move",
+        "move": "INCANTATION",
+        "next": "DARK_STRIKE"
+      },
+      "DARK_STRIKE": {
+        "type": "move",
+        "move": "DARK_STRIKE",
+        "next": "DARK_STRIKE"
+      }
+    }
+  },
+  "ceremonial_beast": {
+    "initial": [
+      {
+        "state": "STAMP"
+      }
+    ],
+    "states": {
+      "STAMP": {
+        "type": "move",
+        "move": "STAMP",
+        "next": "PLOW"
+      },
+      "PLOW": {
+        "type": "move",
+        "move": "PLOW",
+        "next": "PLOW"
+      },
+      "STUN": {
+        "type": "move",
+        "move": "STUN",
+        "next": "BEAST_CRY",
+        "mustPerformOnce": true
+      },
+      "BEAST_CRY": {
+        "type": "move",
+        "move": "BEAST_CRY",
+        "next": "STOMP"
+      },
+      "STOMP": {
+        "type": "move",
+        "move": "STOMP",
+        "next": "CRUSH"
+      },
+      "CRUSH": {
+        "type": "move",
+        "move": "CRUSH",
+        "next": "BEAST_CRY"
+      }
+    },
+    "hiddenInBestiary": [
+      "STUN"
+    ],
+    "unreachable": [
+      "STUN",
+      "BEAST_CRY",
+      "STOMP",
+      "CRUSH"
+    ]
+  },
+  "chomper": {
+    "initial": [
+      {
+        "state": "SCREECH",
+        "when": "_screamFirst"
+      },
+      {
+        "state": "CLAMP",
+        "when": "!_screamFirst"
+      }
+    ],
+    "states": {
+      "CLAMP": {
+        "type": "move",
+        "move": "CLAMP",
+        "next": "SCREECH"
+      },
+      "SCREECH": {
+        "type": "move",
+        "move": "SCREECH",
+        "next": "CLAMP"
+      }
+    }
+  },
+  "corpse_slug": {
+    "initial": [
+      {
+        "state": "GOOP",
+        "when": "!(StarterMoveIdx % 3 == 1)"
+      },
+      {
+        "state": "WHIP_SLAP",
+        "when": "StarterMoveIdx % 3 == 0"
+      },
+      {
+        "state": "GLOMP",
+        "when": "StarterMoveIdx % 3 == 1"
+      }
+    ],
+    "states": {
+      "WHIP_SLAP": {
+        "type": "move",
+        "move": "WHIP_SLAP",
+        "next": "GLOMP"
+      },
+      "GLOMP": {
+        "type": "move",
+        "move": "GLOMP",
+        "next": "GOOP"
+      },
+      "GOOP": {
+        "type": "move",
+        "move": "GOOP",
+        "next": "WHIP_SLAP"
+      }
+    }
+  },
+  "crossbow_ruby_raider": {
+    "initial": [
+      {
+        "state": "RELOAD"
+      }
+    ],
+    "states": {
+      "FIRE": {
+        "type": "move",
+        "move": "FIRE",
+        "next": "RELOAD"
+      },
+      "RELOAD": {
+        "type": "move",
+        "move": "RELOAD",
+        "next": "FIRE"
+      }
+    }
+  },
+  "crusher": {
+    "initial": [
+      {
+        "state": "THRASH"
+      }
+    ],
+    "states": {
+      "THRASH": {
+        "type": "move",
+        "move": "THRASH",
+        "next": "ENLARGING_STRIKE"
+      },
+      "ENLARGING_STRIKE": {
+        "type": "move",
+        "move": "ENLARGING_STRIKE",
+        "next": "BUG_STING"
+      },
+      "BUG_STING": {
+        "type": "move",
+        "move": "BUG_STING",
+        "next": "ADAPT"
+      },
+      "ADAPT": {
+        "type": "move",
+        "move": "ADAPT",
+        "next": "GUARDED_STRIKE"
+      },
+      "GUARDED_STRIKE": {
+        "type": "move",
+        "move": "GUARDED_STRIKE",
+        "next": "THRASH"
+      }
+    }
+  },
+  "cubex_construct": {
+    "initial": [
+      {
+        "state": "CHARGE_UP"
+      }
+    ],
+    "states": {
+      "CHARGE_UP": {
+        "type": "move",
+        "move": "CHARGE_UP",
+        "next": "REPEATER_BLAST"
+      },
+      "REPEATER_BLAST": {
+        "type": "move",
+        "move": "REPEATER_BLAST",
+        "next": "REPEATER_BLAST_MOVE_2"
+      },
+      "REPEATER_BLAST_MOVE_2": {
+        "type": "move",
+        "move": "REPEATER_BLAST_MOVE_",
+        "next": "EXPEL"
+      },
+      "EXPEL": {
+        "type": "move",
+        "move": "EXPEL",
+        "next": "REPEATER_BLAST"
+      }
+    }
+  },
+  "damp_cultist": {
+    "initial": [
+      {
+        "state": "INCANTATION"
+      }
+    ],
+    "states": {
+      "INCANTATION": {
+        "type": "move",
+        "move": "INCANTATION",
+        "next": "DARK_STRIKE"
+      },
+      "DARK_STRIKE": {
+        "type": "move",
+        "move": "DARK_STRIKE",
+        "next": "DARK_STRIKE"
+      }
+    }
+  },
+  "decimillipede_segment": {
+    "initial": [
+      {
+        "state": "CONSTRICT",
+        "when": "!(StarterMoveIdx % 3 == 1)"
+      },
+      {
+        "state": "WRITHE",
+        "when": "StarterMoveIdx % 3 == 0"
+      },
+      {
+        "state": "BULK",
+        "when": "StarterMoveIdx % 3 == 1"
+      }
+    ],
+    "states": {
+      "WRITHE": {
+        "type": "move",
+        "move": "WRITHE",
+        "next": "CONSTRICT"
+      },
+      "BULK": {
+        "type": "move",
+        "move": "BULK",
+        "next": "WRITHE"
+      },
+      "CONSTRICT": {
+        "type": "move",
+        "move": "CONSTRICT",
+        "next": "BULK"
+      },
+      "DEAD": {
+        "type": "move",
+        "move": "DEAD",
+        "next": "REATTACH"
+      },
+      "REATTACH": {
+        "type": "move",
+        "move": "REATTACH",
+        "next": "RAND",
+        "mustPerformOnce": true
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "WRITHE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "BULK",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "CONSTRICT",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "unreachable": [
+      "DEAD",
+      "REATTACH",
+      "RAND"
+    ]
+  },
+  "decimillipede_segment_back": {
+    "inherits": "decimillipede_segment"
+  },
+  "decimillipede_segment_front": {
+    "inherits": "decimillipede_segment"
+  },
+  "decimillipede_segment_middle": {
+    "inherits": "decimillipede_segment"
+  },
+  "devoted_sculptor": {
+    "initial": [
+      {
+        "state": "FORBIDDEN_INCANTATION"
+      }
+    ],
+    "states": {
+      "FORBIDDEN_INCANTATION": {
+        "type": "move",
+        "move": "FORBIDDEN_INCANTATION",
+        "next": "SAVAGE"
+      },
+      "SAVAGE": {
+        "type": "move",
+        "move": "SAVAGE",
+        "next": "SAVAGE"
+      }
+    }
+  },
+  "entomancer": {
+    "initial": [
+      {
+        "state": "BEES"
+      }
+    ],
+    "states": {
+      "PHEROMONE_SPIT": {
+        "type": "move",
+        "move": "PHEROMONE_SPIT",
+        "next": "BEES"
+      },
+      "BEES": {
+        "type": "move",
+        "move": "BEES",
+        "next": "SPEAR"
+      },
+      "SPEAR": {
+        "type": "move",
+        "move": "SPEAR",
+        "next": "PHEROMONE_SPIT"
+      }
+    }
+  },
+  "exoskeleton": {
+    "initial": [
+      {
+        "state": "INIT_MOVE"
+      }
+    ],
+    "states": {
+      "SKITTER": {
+        "type": "move",
+        "move": "SKITTER",
+        "next": "RAND"
+      },
+      "MANDIBLES": {
+        "type": "move",
+        "move": "MANDIBLES",
+        "next": "ENRAGE"
+      },
+      "ENRAGE": {
+        "type": "move",
+        "move": "ENRAGE",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SKITTER",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "MANDIBLES",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      },
+      "INIT_MOVE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "SKITTER",
+            "conditionHint": "Creature SlotName \"first\" Equality"
+          },
+          {
+            "state": "MANDIBLES",
+            "conditionHint": "Creature SlotName \"second\" Equality"
+          },
+          {
+            "state": "ENRAGE",
+            "conditionHint": "Creature SlotName \"third\" Equality"
+          },
+          {
+            "state": "RAND",
+            "conditionHint": "Creature SlotName \"fourth\" Equality"
+          }
+        ]
+      }
+    }
+  },
+  "eye_with_teeth": {
+    "initial": [
+      {
+        "state": "DISTRACT"
+      }
+    ],
+    "states": {
+      "DISTRACT": {
+        "type": "move",
+        "move": "DISTRACT",
+        "next": "DISTRACT"
+      }
+    }
+  },
+  "fabricator": {
+    "initial": [
+      {
+        "state": "fabricateBranch"
+      }
+    ],
+    "states": {
+      "FABRICATE": {
+        "type": "move",
+        "move": "FABRICATE",
+        "next": "fabricateBranch"
+      },
+      "FABRICATING_STRIKE": {
+        "type": "move",
+        "move": "FABRICATING_STRIKE",
+        "next": "fabricateBranch"
+      },
+      "DISINTEGRATE": {
+        "type": "move",
+        "move": "DISINTEGRATE",
+        "next": "fabricateBranch"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "FABRICATE",
+            "weight": 1,
+            "repeat": "CanRepeatForever"
+          },
+          {
+            "state": "FABRICATING_STRIKE",
+            "weight": 1,
+            "repeat": "CanRepeatForever"
+          }
+        ]
+      },
+      "fabricateBranch": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "RAND",
+            "conditionHint": "CanFabricate"
+          },
+          {
+            "state": "DISINTEGRATE",
+            "conditionHint": "CanFabricate 0 ceq"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "FABRICATING_STRIKE"
+    ]
+  },
+  "fake_merchant_monster": {
+    "initial": [
+      {
+        "state": "SWIPE"
+      }
+    ],
+    "states": {
+      "SWIPE": {
+        "type": "move",
+        "move": "SWIPE",
+        "next": "RAND_MOVE"
+      },
+      "SPEW_COINS": {
+        "type": "move",
+        "move": "SPEW_COINS",
+        "next": "RAND_MOVE"
+      },
+      "THROW_RELIC": {
+        "type": "move",
+        "move": "THROW_RELIC",
+        "next": "RAND_ATTACK_MOVE"
+      },
+      "ENRAGE": {
+        "type": "move",
+        "move": "ENRAGE",
+        "next": "RAND_MOVE"
+      },
+      "RAND_MOVE": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SWIPE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "SPEW_COINS",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "THROW_RELIC",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "ENRAGE",
+            "weight": 1,
+            "repeat": "CannotRepeat",
+            "cooldown": 3
+          }
+        ]
+      },
+      "RAND_ATTACK_MOVE": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SWIPE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "SPEW_COINS",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "THROW_RELIC",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    }
+  },
+  "fat_gremlin": {
+    "initial": [
+      {
+        "state": "SPAWNED"
+      }
+    ],
+    "states": {
+      "SPAWNED": {
+        "type": "move",
+        "move": "SPAWNED",
+        "next": "FLEE"
+      },
+      "FLEE": {
+        "type": "move",
+        "move": "FLEE",
+        "next": "FLEE"
+      }
+    }
+  },
+  "flail_knight": {
+    "initial": [
+      {
+        "state": "RAM"
+      }
+    ],
+    "states": {
+      "WAR_CHANT": {
+        "type": "move",
+        "move": "WAR_CHANT",
+        "next": "RAND"
+      },
+      "FLAIL": {
+        "type": "move",
+        "move": "FLAIL",
+        "next": "RAND"
+      },
+      "RAM": {
+        "type": "move",
+        "move": "RAM",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "WAR_CHANT",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "FLAIL",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          },
+          {
+            "state": "RAM",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          }
+        ]
+      }
+    }
+  },
+  "flyconid": {
+    "initial": [
+      {
+        "state": "INITIAL"
+      }
+    ],
+    "states": {
+      "VULNERABLE_SPORES": {
+        "type": "move",
+        "move": "VULNERABLE_SPORES",
+        "next": "RAND"
+      },
+      "FRAIL_SPORES": {
+        "type": "move",
+        "move": "FRAIL_SPORES",
+        "next": "RAND"
+      },
+      "SMASH": {
+        "type": "move",
+        "move": "SMASH",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "VULNERABLE_SPORES",
+            "weight": 1,
+            "repeat": "CannotRepeat",
+            "cooldown": 3
+          },
+          {
+            "state": "FRAIL_SPORES",
+            "weight": 1,
+            "repeat": "CannotRepeat",
+            "cooldown": 2
+          },
+          {
+            "state": "SMASH",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      },
+      "INITIAL": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "FRAIL_SPORES",
+            "weight": 1,
+            "repeat": "CannotRepeat",
+            "cooldown": 2
+          },
+          {
+            "state": "SMASH",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    }
+  },
+  "fogmog": {
+    "initial": [
+      {
+        "state": "ILLUSION"
+      }
+    ],
+    "states": {
+      "ILLUSION": {
+        "type": "move",
+        "move": "ILLUSION",
+        "next": "SWIPE"
+      },
+      "SWIPE": {
+        "type": "move",
+        "move": "SWIPE",
+        "next": "BRANCH"
+      },
+      "SWIPE_RANDOM": {
+        "type": "move",
+        "move": "SWIPE_RANDOM",
+        "next": "HEADBUTT"
+      },
+      "HEADBUTT": {
+        "type": "move",
+        "move": "HEADBUTT",
+        "next": "SWIPE"
+      },
+      "BRANCH": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SWIPE_RANDOM",
+            "weight": 0.4,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "HEADBUTT",
+            "weight": 0.6,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "SWIPE_RANDOM",
+      "HEADBUTT"
+    ]
+  },
+  "fossil_stalker": {
+    "initial": [
+      {
+        "state": "LATCH"
+      }
+    ],
+    "states": {
+      "TACKLE": {
+        "type": "move",
+        "move": "TACKLE",
+        "next": "RAND"
+      },
+      "LATCH": {
+        "type": "move",
+        "move": "LATCH",
+        "next": "RAND"
+      },
+      "LASH": {
+        "type": "move",
+        "move": "LASH",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "LATCH",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          },
+          {
+            "state": "TACKLE",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          },
+          {
+            "state": "LASH",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          }
+        ]
+      }
+    }
+  },
+  "frog_knight": {
+    "initial": [
+      {
+        "state": "TONGUE_LASH"
+      }
+    ],
+    "states": {
+      "FOR_THE_QUEEN": {
+        "type": "move",
+        "move": "FOR_THE_QUEEN",
+        "next": "HALF_HEALTH"
+      },
+      "STRIKE_DOWN_EVIL": {
+        "type": "move",
+        "move": "STRIKE_DOWN_EVIL",
+        "next": "FOR_THE_QUEEN"
+      },
+      "TONGUE_LASH": {
+        "type": "move",
+        "move": "TONGUE_LASH",
+        "next": "STRIKE_DOWN_EVIL"
+      },
+      "BEETLE_CHARGE": {
+        "type": "move",
+        "move": "BEETLE_CHARGE",
+        "next": "TONGUE_LASH"
+      },
+      "HALF_HEALTH": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "TONGUE_LASH",
+            "conditionHint": "HasBeetleCharged brtrue Creature CurrentHp Creature MaxHp 2 div clt 0 ceq 1"
+          },
+          {
+            "state": "BEETLE_CHARGE",
+            "conditionHint": "HasBeetleCharged brtrue Creature CurrentHp Creature MaxHp 2 div clt 0"
+          }
+        ]
+      }
+    }
+  },
+  "fuzzy_wurm_crawler": {
+    "initial": [
+      {
+        "state": "FIRST_ACID_GOOP"
+      }
+    ],
+    "states": {
+      "FIRST_ACID_GOOP": {
+        "type": "move",
+        "move": "FIRST_ACID_GOOP",
+        "next": "INHALE"
+      },
+      "ACID_GOOP": {
+        "type": "move",
+        "move": "ACID_GOOP",
+        "next": "FIRST_ACID_GOOP"
+      },
+      "INHALE": {
+        "type": "move",
+        "move": "INHALE",
+        "next": "ACID_GOOP"
+      }
+    },
+    "hiddenInBestiary": [
+      "FIRST_ACID_GOOP"
+    ]
+  },
+  "gas_bomb": {
+    "initial": [
+      {
+        "state": "EXPLODE"
+      }
+    ],
+    "states": {
+      "EXPLODE": {
+        "type": "move",
+        "move": "EXPLODE"
+      }
+    }
+  },
+  "globe_head": {
+    "initial": [
+      {
+        "state": "SHOCKING_SLAP"
+      }
+    ],
+    "states": {
+      "THUNDER_STRIKE": {
+        "type": "move",
+        "move": "THUNDER_STRIKE",
+        "next": "GALVANIC_BURST"
+      },
+      "SHOCKING_SLAP": {
+        "type": "move",
+        "move": "SHOCKING_SLAP",
+        "next": "THUNDER_STRIKE"
+      },
+      "GALVANIC_BURST": {
+        "type": "move",
+        "move": "GALVANIC_BURST",
+        "next": "SHOCKING_SLAP"
+      }
+    },
+    "hiddenInBestiary": [
+      "GALVANIC_BURST"
+    ]
+  },
+  "gremlin_merc": {
+    "initial": [
+      {
+        "state": "GIMME"
+      }
+    ],
+    "states": {
+      "GIMME": {
+        "type": "move",
+        "move": "GIMME",
+        "next": "DOUBLE_SMASH"
+      },
+      "DOUBLE_SMASH": {
+        "type": "move",
+        "move": "DOUBLE_SMASH",
+        "next": "HEHE"
+      },
+      "HEHE": {
+        "type": "move",
+        "move": "HEHE",
+        "next": "GIMME"
+      }
+    }
+  },
+  "guardbot": {
+    "initial": [
+      {
+        "state": "GUARD"
+      }
+    ],
+    "states": {
+      "GUARD": {
+        "type": "move",
+        "move": "GUARD",
+        "next": "GUARD"
+      }
+    }
+  },
+  "haunted_ship": {
+    "initial": [
+      {
+        "state": "HAUNT"
+      }
+    ],
+    "states": {
+      "SWIPE": {
+        "type": "move",
+        "move": "SWIPE",
+        "next": "STOMP"
+      },
+      "STOMP": {
+        "type": "move",
+        "move": "STOMP",
+        "next": "SWIPE"
+      },
+      "HAUNT": {
+        "type": "move",
+        "move": "HAUNT",
+        "next": "SWIPE"
+      }
+    }
+  },
+  "hunter_killer": {
+    "initial": [
+      {
+        "state": "TENDERIZING_GOOP"
+      }
+    ],
+    "states": {
+      "TENDERIZING_GOOP": {
+        "type": "move",
+        "move": "TENDERIZING_GOOP",
+        "next": "RAND"
+      },
+      "BITE": {
+        "type": "move",
+        "move": "BITE",
+        "next": "RAND"
+      },
+      "PUNCTURE": {
+        "type": "move",
+        "move": "PUNCTURE",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "BITE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "PUNCTURE",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          }
+        ]
+      }
+    }
+  },
+  "infested_prism": {
+    "initial": [
+      {
+        "state": "JAB"
+      }
+    ],
+    "states": {
+      "JAB": {
+        "type": "move",
+        "move": "JAB",
+        "next": "JAB_MOVE_2"
+      },
+      "JAB_MOVE_2": {
+        "type": "move",
+        "move": "JAB_MOVE_",
+        "next": "WHIRLWIND"
+      },
+      "WHIRLWIND": {
+        "type": "move",
+        "move": "WHIRLWIND",
+        "next": "PULSATE"
+      },
+      "PULSATE": {
+        "type": "move",
+        "move": "PULSATE",
+        "next": "JAB"
+      }
+    }
+  },
+  "inklet": {
+    "initial": [
+      {
+        "state": "WHIRLWIND",
+        "when": "_middleInklet"
+      },
+      {
+        "state": "JAB",
+        "when": "!_middleInklet"
+      }
+    ],
+    "states": {
+      "JAB": {
+        "type": "move",
+        "move": "JAB",
+        "next": "RAND"
+      },
+      "WHIRLWIND": {
+        "type": "move",
+        "move": "WHIRLWIND",
+        "next": "JAB"
+      },
+      "PIERCING_GAZE": {
+        "type": "move",
+        "move": "PIERCING_GAZE",
+        "next": "JAB"
+      },
+      "INIT_RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "JAB",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          },
+          {
+            "state": "WHIRLWIND",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "PIERCING_GAZE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "WHIRLWIND",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "PIERCING_GAZE"
+    ],
+    "unreachable": [
+      "INIT_RAND"
+    ]
+  },
+  "kin_follower": {
+    "initial": [
+      {
+        "state": "POWER_DANCE",
+        "when": "Index=0"
+      },
+      {
+        "state": "QUICK_SLASH",
+        "when": "Index=1"
+      },
+      {
+        "state": "BOOMERANG",
+        "when": "Index=2"
+      }
+    ],
+    "states": {
+      "QUICK_SLASH": {
+        "type": "move",
+        "move": "QUICK_SLASH",
+        "next": "BOOMERANG"
+      },
+      "BOOMERANG": {
+        "type": "move",
+        "move": "BOOMERANG",
+        "next": "POWER_DANCE"
+      },
+      "POWER_DANCE": {
+        "type": "move",
+        "move": "POWER_DANCE",
+        "next": "QUICK_SLASH"
+      }
+    }
+  },
+  "kin_priest": {
+    "initial": [
+      {
+        "state": "ORB_OF_FRAILTY"
+      }
+    ],
+    "states": {
+      "ORB_OF_FRAILTY": {
+        "type": "move",
+        "move": "ORB_OF_FRAILTY",
+        "next": "ORB_OF_WEAKNESS"
+      },
+      "ORB_OF_WEAKNESS": {
+        "type": "move",
+        "move": "ORB_OF_WEAKNESS",
+        "next": "BEAM"
+      },
+      "BEAM": {
+        "type": "move",
+        "move": "BEAM",
+        "next": "RITUAL"
+      },
+      "RITUAL": {
+        "type": "move",
+        "move": "RITUAL",
+        "next": "ORB_OF_FRAILTY"
+      }
+    }
+  },
+  "knowledge_demon": {
+    "initial": [
+      {
+        "state": "CURSE_OF_KNOWLEDGE"
+      }
+    ],
+    "states": {
+      "CURSE_OF_KNOWLEDGE": {
+        "type": "move",
+        "move": "CURSE_OF_KNOWLEDGE",
+        "next": "SLAP"
+      },
+      "SLAP": {
+        "type": "move",
+        "move": "SLAP",
+        "next": "KNOWLEDGE_OVERWHELMING"
+      },
+      "KNOWLEDGE_OVERWHELMING": {
+        "type": "move",
+        "move": "KNOWLEDGE_OVERWHELMING",
+        "next": "PONDER"
+      },
+      "PONDER": {
+        "type": "move",
+        "move": "PONDER",
+        "next": "CurseOfKnowledgeBranch"
+      },
+      "CurseOfKnowledgeBranch": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "CURSE_OF_KNOWLEDGE",
+            "conditionHint": "_curseOfKnowledgeCounter 3 clt"
+          },
+          {
+            "state": "SLAP",
+            "conditionHint": "_curseOfKnowledgeCounter 3 clt 0 ceq"
+          }
+        ]
+      }
+    }
+  },
+  "lagavulin_matriarch": {
+    "initial": [
+      {
+        "state": "SLEEP"
+      }
+    ],
+    "states": {
+      "SLEEP": {
+        "type": "move",
+        "move": "SLEEP",
+        "next": "SLEEP_BRANCH"
+      },
+      "SLASH": {
+        "type": "move",
+        "move": "SLASH",
+        "next": "DISEMBOWEL"
+      },
+      "SLASH2": {
+        "type": "move",
+        "move": "SLASH",
+        "next": "SOUL_SIPHON"
+      },
+      "DISEMBOWEL": {
+        "type": "move",
+        "move": "DISEMBOWEL",
+        "next": "SLASH2"
+      },
+      "SOUL_SIPHON": {
+        "type": "move",
+        "move": "SOUL_SIPHON",
+        "next": "SLASH"
+      },
+      "SLEEP_BRANCH": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "SLEEP",
+            "conditionHint": "Creature HasPower()"
+          },
+          {
+            "state": "SLASH",
+            "conditionHint": "Creature HasPower() 0 ceq"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "SLEEP"
+    ]
+  },
+  "leaf_slime_m": {
+    "initial": [
+      {
+        "state": "STICKY_SHOT"
+      }
+    ],
+    "states": {
+      "CLUMP_SHOT": {
+        "type": "move",
+        "move": "CLUMP_SHOT",
+        "next": "STICKY_SHOT"
+      },
+      "STICKY_SHOT": {
+        "type": "move",
+        "move": "STICKY_SHOT",
+        "next": "CLUMP_SHOT"
+      }
+    }
+  },
+  "leaf_slime_s": {
+    "initial": [
+      {
+        "state": "RAND"
+      }
+    ],
+    "states": {
+      "TACKLE": {
+        "type": "move",
+        "move": "TACKLE",
+        "next": "RAND"
+      },
+      "GOOP": {
+        "type": "move",
+        "move": "GOOP",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "TACKLE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "GOOP",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    }
+  },
+  "living_fog": {
+    "initial": [
+      {
+        "state": "ADVANCED_GAS"
+      }
+    ],
+    "states": {
+      "ADVANCED_GAS": {
+        "type": "move",
+        "move": "ADVANCED_GAS",
+        "next": "BLOAT"
+      },
+      "BLOAT": {
+        "type": "move",
+        "move": "BLOAT",
+        "next": "SUPER_GAS_BLAST"
+      },
+      "SUPER_GAS_BLAST": {
+        "type": "move",
+        "move": "SUPER_GAS_BLAST",
+        "next": "BLOAT"
+      }
+    }
+  },
+  "living_shield": {
+    "initial": [
+      {
+        "state": "SHIELD_SLAM"
+      }
+    ],
+    "states": {
+      "SHIELD_SLAM": {
+        "type": "move",
+        "move": "SHIELD_SLAM",
+        "next": "SHIELD_SLAM_BRANCH"
+      },
+      "SHIELD_SLAM_BRANCH": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "SHIELD_SLAM",
+            "conditionHint": "GetAllyCount() 0 cgt"
+          },
+          {
+            "state": "SMASH",
+            "conditionHint": "GetAllyCount() 0 ceq"
+          }
+        ]
+      },
+      "SMASH": {
+        "type": "move",
+        "move": "SMASH",
+        "next": "SMASH"
+      }
+    }
+  },
+  "louse_progenitor": {
+    "initial": [
+      {
+        "state": "WEB_CANNON"
+      }
+    ],
+    "states": {
+      "WEB_CANNON": {
+        "type": "move",
+        "move": "WEB_CANNON",
+        "next": "CURL_AND_GROW"
+      },
+      "POUNCE": {
+        "type": "move",
+        "move": "POUNCE",
+        "next": "WEB_CANNON"
+      },
+      "CURL_AND_GROW": {
+        "type": "move",
+        "move": "CURL_AND_GROW",
+        "next": "POUNCE"
+      }
+    }
+  },
+  "magi_knight": {
+    "initial": [
+      {
+        "state": "POWER_SHIELD"
+      }
+    ],
+    "states": {
+      "POWER_SHIELD": {
+        "type": "move",
+        "move": "POWER_SHIELD",
+        "next": "DAMPEN"
+      },
+      "DAMPEN": {
+        "type": "move",
+        "move": "DAMPEN",
+        "next": "RAM"
+      },
+      "PREP": {
+        "type": "move",
+        "move": "PREP",
+        "next": "MAGIC_BOMB"
+      },
+      "MAGIC_BOMB": {
+        "type": "move",
+        "move": "MAGIC_BOMB",
+        "next": "RAM"
+      },
+      "RAM": {
+        "type": "move",
+        "move": "RAM",
+        "next": "PREP"
+      }
+    },
+    "hiddenInBestiary": [
+      "PREP"
+    ]
+  },
+  "mawler": {
+    "initial": [
+      {
+        "state": "CLAW"
+      }
+    ],
+    "states": {
+      "RIP_AND_TEAR": {
+        "type": "move",
+        "move": "RIP_AND_TEAR",
+        "next": "RAND"
+      },
+      "ROAR": {
+        "type": "move",
+        "move": "ROAR",
+        "next": "RAND"
+      },
+      "CLAW": {
+        "type": "move",
+        "move": "CLAW",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "RIP_AND_TEAR",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "ROAR",
+            "weight": 1,
+            "repeat": "UseOnlyOnce"
+          },
+          {
+            "state": "CLAW",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    }
+  },
+  "mecha_knight": {
+    "initial": [
+      {
+        "state": "CHARGE"
+      }
+    ],
+    "states": {
+      "CHARGE": {
+        "type": "move",
+        "move": "CHARGE",
+        "next": "FLAMETHROWER"
+      },
+      "FLAMETHROWER": {
+        "type": "move",
+        "move": "FLAMETHROWER",
+        "next": "WINDUP"
+      },
+      "WINDUP": {
+        "type": "move",
+        "move": "WINDUP",
+        "next": "HEAVY_CLEAVE"
+      },
+      "HEAVY_CLEAVE": {
+        "type": "move",
+        "move": "HEAVY_CLEAVE",
+        "next": "FLAMETHROWER"
+      }
+    }
+  },
+  "multi_attack_move_monster": {
+    "initial": [
+      {
+        "state": "POKE"
+      }
+    ],
+    "states": {
+      "POKE": {
+        "type": "move",
+        "move": "POKE",
+        "next": "POKE"
+      }
+    }
+  },
+  "mysterious_knight": {
+    "inherits": "flail_knight"
+  },
+  "myte": {
+    "initial": [
+      {
+        "state": "INIT_MOVE"
+      }
+    ],
+    "states": {
+      "TOXIC": {
+        "type": "move",
+        "move": "TOXIC",
+        "next": "BITE"
+      },
+      "BITE": {
+        "type": "move",
+        "move": "BITE",
+        "next": "SUCK"
+      },
+      "SUCK": {
+        "type": "move",
+        "move": "SUCK",
+        "next": "TOXIC"
+      },
+      "INIT_MOVE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "TOXIC",
+            "conditionHint": "Creature SlotName \"first\" Equality"
+          },
+          {
+            "state": "SUCK",
+            "conditionHint": "Creature SlotName \"second\" Equality"
+          }
+        ]
+      }
+    }
+  },
+  "nibbit": {
+    "initial": [
+      {
+        "state": "INIT_MOVE"
+      }
+    ],
+    "states": {
+      "BUTT": {
+        "type": "move",
+        "move": "BUTT",
+        "next": "SLICE"
+      },
+      "SLICE": {
+        "type": "move",
+        "move": "SLICE",
+        "next": "HISS"
+      },
+      "HISS": {
+        "type": "move",
+        "move": "HISS",
+        "next": "BUTT"
+      },
+      "INIT_MOVE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "BUTT",
+            "conditionHint": "Creature Monster IsAlone"
+          },
+          {
+            "state": "HISS",
+            "conditionHint": "Creature Monster IsFront 0 ceq"
+          },
+          {
+            "state": "SLICE",
+            "conditionHint": "Creature Monster IsFront"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "SLICE"
+    ]
+  },
+  "noisebot": {
+    "initial": [
+      {
+        "state": "NOISE"
+      }
+    ],
+    "states": {
+      "NOISE": {
+        "type": "move",
+        "move": "NOISE",
+        "next": "NOISE"
+      }
+    }
+  },
+  "one_hp_monster": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "osty": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "ovicopter": {
+    "initial": [
+      {
+        "state": "LAY_EGGS"
+      }
+    ],
+    "states": {
+      "LAY_EGGS": {
+        "type": "move",
+        "move": "LAY_EGGS",
+        "next": "SMASH"
+      },
+      "SMASH": {
+        "type": "move",
+        "move": "SMASH",
+        "next": "TENDERIZER"
+      },
+      "TENDERIZER": {
+        "type": "move",
+        "move": "TENDERIZER",
+        "next": "SUMMON_BRANCH_STATE"
+      },
+      "NUTRITIONAL_PASTE": {
+        "type": "move",
+        "move": "NUTRITIONAL_PASTE",
+        "next": "SMASH"
+      },
+      "SUMMON_BRANCH_STATE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "LAY_EGGS",
+            "conditionHint": "CanLay"
+          },
+          {
+            "state": "NUTRITIONAL_PASTE",
+            "conditionHint": "CanLay 0 ceq"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "TENDERIZER"
+    ]
+  },
+  "owl_magistrate": {
+    "initial": [
+      {
+        "state": "MAGISTRATE_SCRUTINY"
+      }
+    ],
+    "states": {
+      "MAGISTRATE_SCRUTINY": {
+        "type": "move",
+        "move": "MAGISTRATE_SCRUTINY",
+        "next": "PECK_ASSAULT"
+      },
+      "PECK_ASSAULT": {
+        "type": "move",
+        "move": "PECK_ASSAULT",
+        "next": "JUDICIAL_FLIGHT"
+      },
+      "JUDICIAL_FLIGHT": {
+        "type": "move",
+        "move": "JUDICIAL_FLIGHT",
+        "next": "VERDICT"
+      },
+      "VERDICT": {
+        "type": "move",
+        "move": "VERDICT",
+        "next": "MAGISTRATE_SCRUTINY"
+      }
+    }
+  },
+  "paels_legion": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "parafright": {
+    "initial": [
+      {
+        "state": "SLAM"
+      }
+    ],
+    "states": {
+      "SLAM": {
+        "type": "move",
+        "move": "SLAM",
+        "next": "SLAM"
+      }
+    }
+  },
+  "phantasmal_gardener": {
+    "initial": [
+      {
+        "state": "INIT_MOVE"
+      }
+    ],
+    "states": {
+      "BITE": {
+        "type": "move",
+        "move": "BITE",
+        "next": "LASH"
+      },
+      "LASH": {
+        "type": "move",
+        "move": "LASH",
+        "next": "FLAIL"
+      },
+      "FLAIL": {
+        "type": "move",
+        "move": "FLAIL",
+        "next": "ENLARGE"
+      },
+      "ENLARGE": {
+        "type": "move",
+        "move": "ENLARGE",
+        "next": "BITE"
+      },
+      "INIT_MOVE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "FLAIL",
+            "conditionHint": "Creature SlotName \"first\" Equality"
+          },
+          {
+            "state": "BITE",
+            "conditionHint": "Creature SlotName \"second\" Equality"
+          },
+          {
+            "state": "LASH",
+            "conditionHint": "Creature SlotName \"third\" Equality"
+          },
+          {
+            "state": "ENLARGE",
+            "conditionHint": "Creature SlotName \"fourth\" Equality"
+          }
+        ]
+      }
+    }
+  },
+  "phrog_parasite": {
+    "initial": [
+      {
+        "state": "INFECT"
+      }
+    ],
+    "states": {
+      "INFECT": {
+        "type": "move",
+        "move": "INFECT",
+        "next": "LASH"
+      },
+      "LASH": {
+        "type": "move",
+        "move": "LASH",
+        "next": "INFECT"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "INFECT",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "LASH",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "unreachable": [
+      "RAND"
+    ]
+  },
+  "punch_construct": {
+    "initial": [
+      {
+        "state": "FAST_PUNCH",
+        "when": "StartsWithFastPunch"
+      },
+      {
+        "state": "READY",
+        "when": "!StartsWithFastPunch"
+      }
+    ],
+    "states": {
+      "READY": {
+        "type": "move",
+        "move": "READY",
+        "next": "FAST_PUNCH"
+      },
+      "STRONG_PUNCH": {
+        "type": "move",
+        "move": "STRONG_PUNCH",
+        "next": "READY"
+      },
+      "FAST_PUNCH": {
+        "type": "move",
+        "move": "FAST_PUNCH",
+        "next": "STRONG_PUNCH"
+      }
+    }
+  },
+  "queen": {
+    "initial": [
+      {
+        "state": "DREAD_INITIAL",
+        "when": "IsDread"
+      },
+      {
+        "state": "PUPPET_STRINGS",
+        "when": "!IsDread"
+      }
+    ],
+    "states": {
+      "PUPPET_STRINGS": {
+        "type": "move",
+        "move": "PUPPET_STRINGS",
+        "next": "YOU_ARE_MINE"
+      },
+      "YOU_ARE_MINE": {
+        "type": "move",
+        "move": "YOU_ARE_MINE",
+        "next": "YOURE_MINE_NOW_BRANCH"
+      },
+      "DREAD_INITIAL": {
+        "type": "move",
+        "move": "DREAD_INITIAL",
+        "next": "YOURE_MINE_NOW_BRANCH"
+      },
+      "YOURE_MINE_NOW_BRANCH": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "BURN_BRIGHT_FOR_ME",
+            "conditionHint": "HasAmalgamDied 0 ceq"
+          },
+          {
+            "state": "OFF_WITH_YOUR_HEAD",
+            "conditionHint": "HasAmalgamDied"
+          }
+        ]
+      },
+      "BURN_BRIGHT_FOR_ME": {
+        "type": "move",
+        "move": "BURN_BRIGHT_FOR_ME",
+        "next": "BURN_BRIGHT_FOR_ME_BRANCH"
+      },
+      "BURN_BRIGHT_FOR_ME_BRANCH": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "BURN_BRIGHT_FOR_ME",
+            "conditionHint": "HasAmalgamDied 0 ceq"
+          },
+          {
+            "state": "OFF_WITH_YOUR_HEAD",
+            "conditionHint": "HasAmalgamDied"
+          }
+        ]
+      },
+      "OFF_WITH_YOUR_HEAD": {
+        "type": "move",
+        "move": "OFF_WITH_YOUR_HEAD",
+        "next": "EXECUTION"
+      },
+      "EXECUTION": {
+        "type": "move",
+        "move": "EXECUTION",
+        "next": "ENRAGE"
+      },
+      "ENRAGE": {
+        "type": "move",
+        "move": "ENRAGE",
+        "next": "OFF_WITH_YOUR_HEAD"
+      }
+    },
+    "externalTransitions": true,
+    "hiddenInBestiary": [
+      "PUPPET_STRINGS",
+      "BURN_BRIGHT_FOR_ME",
+      "ENRAGE",
+      "DREAD_INITIAL",
+      "EXECUTION"
+    ]
+  },
+  "rocket": {
+    "initial": [
+      {
+        "state": "CALCULATING"
+      }
+    ],
+    "states": {
+      "CALCULATING": {
+        "type": "move",
+        "move": "CALCULATING",
+        "next": "PRECISE_SMASH"
+      },
+      "PRECISE_SMASH": {
+        "type": "move",
+        "move": "PRECISE_SMASH",
+        "next": "CHARGE_UP"
+      },
+      "PRECISE_SMASH_MOVE_2": {
+        "type": "move",
+        "move": "PRECISE_SMASH_MOVE_"
+      },
+      "CHARGE_UP": {
+        "type": "move",
+        "move": "CHARGE_UP",
+        "next": "ROCKET_CLAW"
+      },
+      "ROCKET_CLAW": {
+        "type": "move",
+        "move": "ROCKET_CLAW",
+        "next": "RECHARGE"
+      },
+      "RECHARGE": {
+        "type": "move",
+        "move": "RECHARGE",
+        "next": "CALCULATING"
+      }
+    },
+    "unreachable": [
+      "PRECISE_SMASH_MOVE_2"
+    ]
+  },
+  "scroll_of_biting": {
+    "initial": [
+      {
+        "state": "CHOMP",
+        "when": "StarterMoveIdx % 3 == 0"
+      },
+      {
+        "state": "CHEW",
+        "when": "StarterMoveIdx % 3 == 1"
+      },
+      {
+        "state": "MORE_TEETH",
+        "when": "!(StarterMoveIdx % 3 == 1)"
+      }
+    ],
+    "states": {
+      "CHOMP": {
+        "type": "move",
+        "move": "CHOMP",
+        "next": "MORE_TEETH"
+      },
+      "CHEW": {
+        "type": "move",
+        "move": "CHEW",
+        "next": "rand"
+      },
+      "MORE_TEETH": {
+        "type": "move",
+        "move": "MORE_TEETH",
+        "next": "CHEW"
+      },
+      "rand": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "CHOMP",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "CHEW",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          }
+        ]
+      }
+    }
+  },
+  "seapunk": {
+    "initial": [
+      {
+        "state": "SEA_KICK"
+      }
+    ],
+    "states": {
+      "SEA_KICK": {
+        "type": "move",
+        "move": "SEA_KICK",
+        "next": "SPINNING_KICK"
+      },
+      "SPINNING_KICK": {
+        "type": "move",
+        "move": "SPINNING_KICK",
+        "next": "BUBBLE_BURP"
+      },
+      "BUBBLE_BURP": {
+        "type": "move",
+        "move": "BUBBLE_BURP",
+        "next": "SEA_KICK"
+      }
+    }
+  },
+  "sewer_clam": {
+    "initial": [
+      {
+        "state": "JET"
+      }
+    ],
+    "states": {
+      "PRESSURIZE": {
+        "type": "move",
+        "move": "PRESSURIZE",
+        "next": "JET"
+      },
+      "JET": {
+        "type": "move",
+        "move": "JET",
+        "next": "PRESSURIZE"
+      }
+    }
+  },
+  "shrinker_beetle": {
+    "initial": [
+      {
+        "state": "SHRINKER"
+      }
+    ],
+    "states": {
+      "SHRINKER": {
+        "type": "move",
+        "move": "SHRINKER",
+        "next": "CHOMP"
+      },
+      "CHOMP": {
+        "type": "move",
+        "move": "CHOMP",
+        "next": "STOMP"
+      },
+      "STOMP": {
+        "type": "move",
+        "move": "STOMP",
+        "next": "CHOMP"
+      }
+    },
+    "hiddenInBestiary": [
+      "STOMP"
+    ]
+  },
+  "single_attack_move_monster": {
+    "initial": [
+      {
+        "state": "POKE"
+      }
+    ],
+    "states": {
+      "POKE": {
+        "type": "move",
+        "move": "POKE",
+        "next": "POKE"
+      }
+    }
+  },
+  "skulking_colony": {
+    "initial": [
+      {
+        "state": "ZOOM"
+      }
+    ],
+    "states": {
+      "ZOOM": {
+        "type": "move",
+        "move": "ZOOM",
+        "next": "ZOOM_MOVE_2"
+      },
+      "ZOOM_MOVE_2": {
+        "type": "move",
+        "move": "ZOOM_MOVE_",
+        "next": "INERTIA"
+      },
+      "INERTIA": {
+        "type": "move",
+        "move": "INERTIA",
+        "next": "PIERCING_STABS"
+      },
+      "PIERCING_STABS": {
+        "type": "move",
+        "move": "PIERCING_STABS",
+        "next": "ZOOM"
+      }
+    }
+  },
+  "slimed_berserker": {
+    "initial": [
+      {
+        "state": "VOMIT_ICHOR"
+      }
+    ],
+    "states": {
+      "VOMIT_ICHOR": {
+        "type": "move",
+        "move": "VOMIT_ICHOR",
+        "next": "FURIOUS_PUMMELING"
+      },
+      "LEECHING_HUG": {
+        "type": "move",
+        "move": "LEECHING_HUG",
+        "next": "SMOTHER"
+      },
+      "SMOTHER": {
+        "type": "move",
+        "move": "SMOTHER",
+        "next": "VOMIT_ICHOR"
+      },
+      "FURIOUS_PUMMELING": {
+        "type": "move",
+        "move": "FURIOUS_PUMMELING",
+        "next": "LEECHING_HUG"
+      }
+    },
+    "hiddenInBestiary": [
+      "SMOTHER"
+    ]
+  },
+  "slithering_strangler": {
+    "initial": [
+      {
+        "state": "CONSTRICT"
+      }
+    ],
+    "states": {
+      "CONSTRICT": {
+        "type": "move",
+        "move": "CONSTRICT",
+        "next": "rand"
+      },
+      "THWACK": {
+        "type": "move",
+        "move": "THWACK",
+        "next": "CONSTRICT"
+      },
+      "LASH": {
+        "type": "move",
+        "move": "LASH",
+        "next": "CONSTRICT"
+      },
+      "rand": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "THWACK",
+            "weight": 1,
+            "repeat": "CanRepeatForever"
+          },
+          {
+            "state": "LASH",
+            "weight": 1,
+            "repeat": "CanRepeatForever"
+          }
+        ]
+      }
+    }
+  },
+  "sludge_spinner": {
+    "initial": [
+      {
+        "state": "OIL_SPRAY"
+      }
+    ],
+    "states": {
+      "OIL_SPRAY": {
+        "type": "move",
+        "move": "OIL_SPRAY",
+        "next": "RAND"
+      },
+      "SLAM": {
+        "type": "move",
+        "move": "SLAM",
+        "next": "RAND"
+      },
+      "RAGE": {
+        "type": "move",
+        "move": "RAGE",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "OIL_SPRAY",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "SLAM",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "RAGE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "RAGE"
+    ]
+  },
+  "slumbering_beetle": {
+    "initial": [
+      {
+        "state": "SNORE"
+      }
+    ],
+    "states": {
+      "SNORE": {
+        "type": "move",
+        "move": "SNORE",
+        "next": "SNORE_NEXT"
+      },
+      "ROLL_OUT": {
+        "type": "move",
+        "move": "ROLL_OUT",
+        "next": "ROLL_OUT"
+      },
+      "SNORE_NEXT": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "SNORE",
+            "conditionHint": "Creature HasPower()"
+          },
+          {
+            "state": "ROLL_OUT",
+            "conditionHint": "Creature HasPower() 0 ceq"
+          }
+        ]
+      }
+    }
+  },
+  "snapping_jaxfruit": {
+    "initial": [
+      {
+        "state": "ENERGY_ORB"
+      }
+    ],
+    "states": {
+      "ENERGY_ORB": {
+        "type": "move",
+        "move": "ENERGY_ORB",
+        "next": "ENERGY_ORB"
+      }
+    }
+  },
+  "sneaky_gremlin": {
+    "initial": [
+      {
+        "state": "SPAWNED"
+      }
+    ],
+    "states": {
+      "SPAWNED": {
+        "type": "move",
+        "move": "SPAWNED",
+        "next": "TACKLE"
+      },
+      "TACKLE": {
+        "type": "move",
+        "move": "TACKLE",
+        "next": "TACKLE"
+      }
+    }
+  },
+  "soul_fysh": {
+    "initial": [
+      {
+        "state": "BECKON"
+      }
+    ],
+    "states": {
+      "BECKON": {
+        "type": "move",
+        "move": "BECKON",
+        "next": "DE_GAS"
+      },
+      "DE_GAS": {
+        "type": "move",
+        "move": "DE_GAS",
+        "next": "GAZE"
+      },
+      "GAZE": {
+        "type": "move",
+        "move": "GAZE",
+        "next": "FADE"
+      },
+      "FADE": {
+        "type": "move",
+        "move": "FADE",
+        "next": "SCREAM"
+      },
+      "SCREAM": {
+        "type": "move",
+        "move": "SCREAM",
+        "next": "BECKON"
+      }
+    }
+  },
+  "soul_nexus": {
+    "initial": [
+      {
+        "state": "SOUL_BURN"
+      }
+    ],
+    "states": {
+      "SOUL_BURN": {
+        "type": "move",
+        "move": "SOUL_BURN",
+        "next": "RAND"
+      },
+      "MAELSTROM": {
+        "type": "move",
+        "move": "MAELSTROM",
+        "next": "RAND"
+      },
+      "DRAIN_LIFE": {
+        "type": "move",
+        "move": "DRAIN_LIFE",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SOUL_BURN",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "MAELSTROM",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "DRAIN_LIFE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "MAELSTROM"
+    ]
+  },
+  "spectral_knight": {
+    "initial": [
+      {
+        "state": "HEX"
+      }
+    ],
+    "states": {
+      "HEX": {
+        "type": "move",
+        "move": "HEX",
+        "next": "SOUL_SLASH"
+      },
+      "SOUL_SLASH": {
+        "type": "move",
+        "move": "SOUL_SLASH",
+        "next": "RAND"
+      },
+      "SOUL_FLAME": {
+        "type": "move",
+        "move": "SOUL_FLAME",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SOUL_SLASH",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          },
+          {
+            "state": "SOUL_FLAME",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    }
+  },
+  "spiny_toad": {
+    "initial": [
+      {
+        "state": "PROTRUDING_SPIKES"
+      }
+    ],
+    "states": {
+      "PROTRUDING_SPIKES": {
+        "type": "move",
+        "move": "PROTRUDING_SPIKES",
+        "next": "SPIKE_EXPLOSION"
+      },
+      "SPIKE_EXPLOSION": {
+        "type": "move",
+        "move": "SPIKE_EXPLOSION",
+        "next": "TONGUE_LASH"
+      },
+      "TONGUE_LASH": {
+        "type": "move",
+        "move": "TONGUE_LASH",
+        "next": "PROTRUDING_SPIKES"
+      }
+    }
+  },
+  "stabbot": {
+    "initial": [
+      {
+        "state": "STAB"
+      }
+    ],
+    "states": {
+      "STAB": {
+        "type": "move",
+        "move": "STAB",
+        "next": "STAB"
+      }
+    }
+  },
+  "ten_hp_monster": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "terror_eel": {
+    "initial": [
+      {
+        "state": "CRASH"
+      }
+    ],
+    "states": {
+      "CRASH": {
+        "type": "move",
+        "move": "CRASH",
+        "next": "THRASH"
+      },
+      "THRASH": {
+        "type": "move",
+        "move": "THRASH",
+        "next": "CRASH"
+      },
+      "STUN": {
+        "type": "move",
+        "move": "STUN",
+        "next": "TERROR"
+      },
+      "TERROR": {
+        "type": "move",
+        "move": "TERROR",
+        "next": "CRASH"
+      }
+    },
+    "hiddenInBestiary": [
+      "STUN"
+    ],
+    "unreachable": [
+      "STUN",
+      "TERROR"
+    ]
+  },
+  "test_subject": {
+    "initial": [
+      {
+        "state": "BITE"
+      }
+    ],
+    "states": {
+      "RESPAWN": {
+        "type": "move",
+        "move": "RESPAWN",
+        "next": "REVIVE_BRANCH",
+        "mustPerformOnce": true
+      },
+      "BITE": {
+        "type": "move",
+        "move": "BITE",
+        "next": "SKULL_BASH"
+      },
+      "SKULL_BASH": {
+        "type": "move",
+        "move": "SKULL_BASH",
+        "next": "BITE"
+      },
+      "MULTI_CLAW": {
+        "type": "move",
+        "move": "MULTI_CLAW",
+        "next": "MULTI_CLAW"
+      },
+      "PHASE3_LACERATE": {
+        "type": "move",
+        "move": "PHASE3_LACERATE",
+        "next": "BIG_POUNCE"
+      },
+      "BIG_POUNCE": {
+        "type": "move",
+        "move": "BIG_POUNCE",
+        "next": "BURNING_GROWL"
+      },
+      "BURNING_GROWL": {
+        "type": "move",
+        "move": "BURNING_GROWL",
+        "next": "PHASE3_LACERATE"
+      },
+      "REVIVE_BRANCH": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "MULTI_CLAW",
+            "conditionHint": "Respawns 2 clt"
+          },
+          {
+            "state": "PHASE3_LACERATE",
+            "conditionHint": "Respawns 2 clt 0 ceq"
+          }
+        ]
+      }
+    },
+    "externalTransitions": true,
+    "hiddenInBestiary": [
+      "BITE",
+      "SKULL_BASH",
+      "PHASE3_LACERATE"
+    ],
+    "unreachable": [
+      "RESPAWN",
+      "MULTI_CLAW",
+      "PHASE3_LACERATE",
+      "BIG_POUNCE",
+      "BURNING_GROWL",
+      "REVIVE_BRANCH"
+    ]
+  },
+  "the_adversary_mk_one": {
+    "initial": [
+      {
+        "state": "SMASH"
+      }
+    ],
+    "states": {
+      "SMASH": {
+        "type": "move",
+        "move": "SMASH",
+        "next": "BEAM"
+      },
+      "BEAM": {
+        "type": "move",
+        "move": "BEAM",
+        "next": "BARRAGE"
+      },
+      "BARRAGE": {
+        "type": "move",
+        "move": "BARRAGE",
+        "next": "SMASH"
+      }
+    }
+  },
+  "the_adversary_mk_three": {
+    "initial": [
+      {
+        "state": "CRASH"
+      }
+    ],
+    "states": {
+      "CRASH": {
+        "type": "move",
+        "move": "CRASH",
+        "next": "FLAME_BEAM"
+      },
+      "FLAME_BEAM": {
+        "type": "move",
+        "move": "FLAME_BEAM",
+        "next": "BARRAGE"
+      },
+      "BARRAGE": {
+        "type": "move",
+        "move": "BARRAGE",
+        "next": "CRASH"
+      }
+    }
+  },
+  "the_adversary_mk_two": {
+    "initial": [
+      {
+        "state": "BASH"
+      }
+    ],
+    "states": {
+      "BASH": {
+        "type": "move",
+        "move": "BASH",
+        "next": "FLAME_BEAM"
+      },
+      "FLAME_BEAM": {
+        "type": "move",
+        "move": "FLAME_BEAM",
+        "next": "BARRAGE"
+      },
+      "BARRAGE": {
+        "type": "move",
+        "move": "BARRAGE",
+        "next": "BASH"
+      }
+    }
+  },
+  "the_forgotten": {
+    "initial": [
+      {
+        "state": "MIASMA"
+      }
+    ],
+    "states": {
+      "MIASMA": {
+        "type": "move",
+        "move": "MIASMA",
+        "next": "DREAD"
+      },
+      "DREAD": {
+        "type": "move",
+        "move": "DREAD",
+        "next": "MIASMA"
+      }
+    }
+  },
+  "the_insatiable": {
+    "initial": [
+      {
+        "state": "LIQUIFY_GROUND"
+      }
+    ],
+    "states": {
+      "LIQUIFY_GROUND": {
+        "type": "move",
+        "move": "LIQUIFY_GROUND",
+        "next": "THRASH"
+      },
+      "THRASH": {
+        "type": "move",
+        "move": "THRASH",
+        "next": "LUNGING_BITE"
+      },
+      "THRASH_MOVE_2": {
+        "type": "move",
+        "move": "THRASH_MOVE_",
+        "next": "THRASH"
+      },
+      "LUNGING_BITE": {
+        "type": "move",
+        "move": "LUNGING_BITE",
+        "next": "SALIVATE"
+      },
+      "SALIVATE": {
+        "type": "move",
+        "move": "SALIVATE",
+        "next": "THRASH_MOVE_2"
+      }
+    }
+  },
+  "the_lost": {
+    "initial": [
+      {
+        "state": "DEBILITATING_SMOG"
+      }
+    ],
+    "states": {
+      "DEBILITATING_SMOG": {
+        "type": "move",
+        "move": "DEBILITATING_SMOG",
+        "next": "EYE_LASERS"
+      },
+      "EYE_LASERS": {
+        "type": "move",
+        "move": "EYE_LASERS",
+        "next": "DEBILITATING_SMOG"
+      }
+    }
+  },
+  "the_obscura": {
+    "initial": [
+      {
+        "state": "ILLUSION"
+      }
+    ],
+    "states": {
+      "ILLUSION": {
+        "type": "move",
+        "move": "ILLUSION",
+        "next": "RAND"
+      },
+      "PIERCING_GAZE": {
+        "type": "move",
+        "move": "PIERCING_GAZE",
+        "next": "RAND"
+      },
+      "SAIL": {
+        "type": "move",
+        "move": "SAIL",
+        "next": "RAND"
+      },
+      "HARDENING_STRIKE": {
+        "type": "move",
+        "move": "HARDENING_STRIKE",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "PIERCING_GAZE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "SAIL",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "HARDENING_STRIKE",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "PIERCING_GAZE"
+    ]
+  },
+  "thieving_hopper": {
+    "initial": [
+      {
+        "state": "THIEVERY"
+      }
+    ],
+    "states": {
+      "THIEVERY": {
+        "type": "move",
+        "move": "THIEVERY",
+        "next": "FLUTTER"
+      },
+      "NAB": {
+        "type": "move",
+        "move": "NAB",
+        "next": "ESCAPE"
+      },
+      "HAT_TRICK": {
+        "type": "move",
+        "move": "HAT_TRICK",
+        "next": "NAB"
+      },
+      "FLUTTER": {
+        "type": "move",
+        "move": "FLUTTER",
+        "next": "HAT_TRICK"
+      },
+      "ESCAPE": {
+        "type": "move",
+        "move": "ESCAPE",
+        "next": "ESCAPE"
+      }
+    }
+  },
+  "toadpole": {
+    "initial": [
+      {
+        "state": "INIT_MOVE"
+      }
+    ],
+    "states": {
+      "SPIKE_SPIT": {
+        "type": "move",
+        "move": "SPIKE_SPIT",
+        "next": "WHIRL"
+      },
+      "WHIRL": {
+        "type": "move",
+        "move": "WHIRL",
+        "next": "SPIKEN"
+      },
+      "SPIKEN": {
+        "type": "move",
+        "move": "SPIKEN",
+        "next": "SPIKE_SPIT"
+      },
+      "INIT_MOVE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "WHIRL",
+            "conditionHint": "Creature Monster IsFront 0 ceq"
+          },
+          {
+            "state": "SPIKEN",
+            "conditionHint": "Creature Monster IsFront"
+          }
+        ]
+      }
+    }
+  },
+  "torch_head_amalgam": {
+    "initial": [
+      {
+        "state": "STRONG_TACKLE"
+      }
+    ],
+    "states": {
+      "STRONG_TACKLE": {
+        "type": "move",
+        "move": "STRONG_TACKLE",
+        "next": "TACKLE_2"
+      },
+      "TACKLE_2": {
+        "type": "move",
+        "move": "TACKLE_",
+        "next": "BEAM"
+      },
+      "BEAM": {
+        "type": "move",
+        "move": "BEAM",
+        "next": "TACKLE_3"
+      },
+      "TACKLE_3": {
+        "type": "move",
+        "move": "TACKLE_",
+        "next": "TACKLE_4"
+      },
+      "TACKLE_4": {
+        "type": "move",
+        "move": "TACKLE_",
+        "next": "BEAM"
+      }
+    }
+  },
+  "tough_egg": {
+    "initial": [
+      {
+        "state": "HATCH"
+      }
+    ],
+    "states": {
+      "HATCH": {
+        "type": "move",
+        "move": "HATCH",
+        "next": "NIBBLE"
+      },
+      "NIBBLE": {
+        "type": "move",
+        "move": "NIBBLE",
+        "next": "NIBBLE"
+      }
+    },
+    "externalTransitions": true
+  },
+  "tracker_ruby_raider": {
+    "initial": [
+      {
+        "state": "TRACK"
+      }
+    ],
+    "states": {
+      "TRACK": {
+        "type": "move",
+        "move": "TRACK",
+        "next": "HOUNDS"
+      },
+      "HOUNDS": {
+        "type": "move",
+        "move": "HOUNDS",
+        "next": "HOUNDS"
+      }
+    },
+    "hiddenInBestiary": [
+      "TRACK"
+    ]
+  },
+  "tunneler": {
+    "initial": [
+      {
+        "state": "BITE"
+      }
+    ],
+    "states": {
+      "BITE": {
+        "type": "move",
+        "move": "BITE",
+        "next": "BURROW"
+      },
+      "BURROW": {
+        "type": "move",
+        "move": "BURROW",
+        "next": "FROM_BELOW"
+      },
+      "FROM_BELOW": {
+        "type": "move",
+        "move": "FROM_BELOW",
+        "next": "FROM_BELOW"
+      },
+      "DIZZY": {
+        "type": "move",
+        "move": "DIZZY",
+        "next": "BITE"
+      }
+    },
+    "unreachable": [
+      "DIZZY"
+    ]
+  },
+  "turret_operator": {
+    "initial": [
+      {
+        "state": "UNLOAD"
+      }
+    ],
+    "states": {
+      "UNLOAD": {
+        "type": "move",
+        "move": "UNLOAD",
+        "next": "UNLOAD_MOVE_2"
+      },
+      "UNLOAD_MOVE_2": {
+        "type": "move",
+        "move": "UNLOAD_MOVE_",
+        "next": "RELOAD"
+      },
+      "RELOAD": {
+        "type": "move",
+        "move": "RELOAD",
+        "next": "UNLOAD"
+      }
+    }
+  },
+  "twig_slime_m": {
+    "initial": [
+      {
+        "state": "STICKY_SHOT"
+      }
+    ],
+    "states": {
+      "POKEY_POUNCE": {
+        "type": "move",
+        "move": "POKEY_POUNCE",
+        "next": "RAND"
+      },
+      "STICKY_SHOT": {
+        "type": "move",
+        "move": "STICKY_SHOT",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "POKEY_POUNCE",
+            "weight": 1,
+            "repeat": "CanRepeatXTimes",
+            "maxRepeats": 2
+          },
+          {
+            "state": "STICKY_SHOT",
+            "weight": 1,
+            "repeat": "CannotRepeat"
+          }
+        ]
+      }
+    }
+  },
+  "twig_slime_s": {
+    "initial": [
+      {
+        "state": "TACKLE"
+      }
+    ],
+    "states": {
+      "TACKLE": {
+        "type": "move",
+        "move": "TACKLE",
+        "next": "TACKLE"
+      }
+    }
+  },
+  "two_tailed_rat": {
+    "initial": [
+      {
+        "state": "RAND",
+        "when": "!(StarterMoveIndex != -1)"
+      },
+      {
+        "state": "SCREECH",
+        "when": "!(StarterMoveIndex % 3 == 1)"
+      },
+      {
+        "state": "SCRATCH",
+        "when": "StarterMoveIndex % 3 == 0"
+      },
+      {
+        "state": "DISEASE_BITE",
+        "when": "StarterMoveIndex % 3 == 1"
+      }
+    ],
+    "states": {
+      "SCRATCH": {
+        "type": "move",
+        "move": "SCRATCH",
+        "next": "RAND"
+      },
+      "DISEASE_BITE": {
+        "type": "move",
+        "move": "DISEASE_BITE",
+        "next": "RAND"
+      },
+      "SCREECH": {
+        "type": "move",
+        "move": "SCREECH",
+        "next": "RAND"
+      },
+      "CALL_FOR_BACKUP": {
+        "type": "move",
+        "move": "CALL_FOR_BACKUP",
+        "next": "RAND"
+      },
+      "RAND": {
+        "type": "random",
+        "branches": [
+          {
+            "state": "SCRATCH",
+            "weightHint": "CanSummon() brtrue 1 0.083333336",
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "DISEASE_BITE",
+            "weightHint": "CanSummon() brtrue 1 0.083333336",
+            "repeat": "CannotRepeat"
+          },
+          {
+            "state": "SCREECH",
+            "weightHint": "CanSummon() brtrue 1 0.083333336",
+            "repeat": "CannotRepeat",
+            "cooldown": 3
+          },
+          {
+            "state": "CALL_FOR_BACKUP",
+            "weightHint": "CanSummon() brtrue 0 0.75",
+            "repeat": "UseOnlyOnce"
+          }
+        ]
+      }
+    }
+  },
+  "vantom": {
+    "initial": [
+      {
+        "state": "INK_BLOT"
+      }
+    ],
+    "states": {
+      "INK_BLOT": {
+        "type": "move",
+        "move": "INK_BLOT",
+        "next": "INKY_LANCE"
+      },
+      "INKY_LANCE": {
+        "type": "move",
+        "move": "INKY_LANCE",
+        "next": "DISMEMBER"
+      },
+      "DISMEMBER": {
+        "type": "move",
+        "move": "DISMEMBER",
+        "next": "PREPARE"
+      },
+      "PREPARE": {
+        "type": "move",
+        "move": "PREPARE",
+        "next": "INK_BLOT"
+      }
+    }
+  },
+  "vine_shambler": {
+    "initial": [
+      {
+        "state": "SWIPE"
+      }
+    ],
+    "states": {
+      "GRASPING_VINES": {
+        "type": "move",
+        "move": "GRASPING_VINES",
+        "next": "CHOMP"
+      },
+      "SWIPE": {
+        "type": "move",
+        "move": "SWIPE",
+        "next": "GRASPING_VINES"
+      },
+      "CHOMP": {
+        "type": "move",
+        "move": "CHOMP",
+        "next": "SWIPE"
+      }
+    }
+  },
+  "waterfall_giant": {
+    "initial": [
+      {
+        "state": "PRESSURIZE"
+      }
+    ],
+    "states": {
+      "PRESSURIZE": {
+        "type": "move",
+        "move": "PRESSURIZE",
+        "next": "STOMP"
+      },
+      "STOMP": {
+        "type": "move",
+        "move": "STOMP",
+        "next": "RAM"
+      },
+      "RAM": {
+        "type": "move",
+        "move": "RAM",
+        "next": "SIPHON"
+      },
+      "SIPHON": {
+        "type": "move",
+        "move": "SIPHON",
+        "next": "PRESSURE_GUN"
+      },
+      "PRESSURE_GUN": {
+        "type": "move",
+        "move": "PRESSURE_GUN",
+        "next": "PRESSURE_UP"
+      },
+      "PRESSURE_UP": {
+        "type": "move",
+        "move": "PRESSURE_UP",
+        "next": "STOMP"
+      },
+      "ABOUT_TO_BLOW": {
+        "type": "move",
+        "move": "ABOUT_TO_BLOW",
+        "next": "EXPLODE",
+        "mustPerformOnce": true
+      },
+      "EXPLODE": {
+        "type": "move",
+        "move": "EXPLODE",
+        "next": "EXPLODE"
+      }
+    },
+    "externalTransitions": true,
+    "hiddenInBestiary": [
+      "SIPHON"
+    ],
+    "unreachable": [
+      "ABOUT_TO_BLOW",
+      "EXPLODE"
+    ]
+  },
+  "wriggler": {
+    "initial": [
+      {
+        "state": "SPAWNED",
+        "when": "StartStunned"
+      },
+      {
+        "state": "INIT_MOVE",
+        "when": "!StartStunned"
+      }
+    ],
+    "states": {
+      "NASTY_BITE": {
+        "type": "move",
+        "move": "NASTY_BITE",
+        "next": "WRIGGLE"
+      },
+      "WRIGGLE": {
+        "type": "move",
+        "move": "WRIGGLE",
+        "next": "NASTY_BITE"
+      },
+      "SPAWNED": {
+        "type": "move",
+        "move": "SPAWNED",
+        "next": "INIT_MOVE"
+      },
+      "INIT_MOVE": {
+        "type": "conditional",
+        "branches": [
+          {
+            "state": "NASTY_BITE",
+            "conditionHint": "Creature SlotName \"wriggler1\" Equality"
+          },
+          {
+            "state": "WRIGGLE",
+            "conditionHint": "Creature SlotName \"wriggler2\" Equality"
+          },
+          {
+            "state": "NASTY_BITE",
+            "conditionHint": "Creature SlotName \"wriggler3\" Equality"
+          },
+          {
+            "state": "WRIGGLE",
+            "conditionHint": "Creature SlotName \"wriggler4\" Equality"
+          }
+        ]
+      }
+    },
+    "hiddenInBestiary": [
+      "NASTY_BITE",
+      "SPAWNED"
+    ]
+  },
+  "wuppy": {
+    "initial": [
+      {
+        "state": "NOTHING"
+      }
+    ],
+    "states": {
+      "NOTHING": {
+        "type": "move",
+        "move": "NOTHING",
+        "next": "NOTHING"
+      }
+    }
+  },
+  "zapbot": {
+    "initial": [
+      {
+        "state": "ZAP"
+      }
+    ],
+    "states": {
+      "ZAP": {
+        "type": "move",
+        "move": "ZAP",
+        "next": "ZAP"
+      }
+    }
+  }
+}

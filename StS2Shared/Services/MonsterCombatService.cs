@@ -102,6 +102,8 @@ public static class MonsterCombatService
         {
             var en = prop.Value.TryGetProperty("patternEn", out var e) ? e.GetString() ?? "" : "";
             var ja = prop.Value.TryGetProperty("patternJa", out var j) ? j.GetString() ?? "" : "";
+            // labels / triggers / ignore だけのエントリ（自然文なし）は対象外
+            if (en.Length == 0 && ja.Length == 0) continue;
             result[prop.Name] = (en, ja);
         }
         return result;

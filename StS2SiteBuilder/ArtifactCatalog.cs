@@ -24,7 +24,7 @@ static class ArtifactCatalog
             Consumers:
             [
                 "StS2Shared 埋め込みリソース（ResourceResolver が最新版を解決）→ SpireScope / StS2Capture",
-                "Web サイト MemomemoSts2 の php craft sts2/import（取り込み時に参照。card_tags.json はサイト専用）",
+                "Web サイト MemomemoSts2 の php craft sts2/import（取り込み時に参照。card_tags.json / monster_move_graph.json はサイト専用）",
             ],
             Notes: "ゲーム DLL の IL 解析＋ローカライズ抽出。localization/{eng,jpn} は生コピーで版固定。"),
         new(
@@ -33,8 +33,12 @@ static class ArtifactCatalog
             Producer: "manual",
             Command: "（手動編集）",
             Output: @"StS2Shared\Resources\",
-            Consumers: ["MonsterCombatService（行動パターンの自然文 EN/JA）"],
-            Notes: "monster_move_patterns.json。MoveStateMachine の分岐は静的抽出が不確実なため手動アノテーション。"),
+            Consumers:
+            [
+                "MonsterCombatService（行動パターンの自然文 EN/JA）",
+                "Web サイト MemomemoSts2 の php craft sts2/import（行動パターンの条件文言・フェーズ移行の注記）",
+            ],
+            Notes: "monster_move_patterns.json。遷移グラフは monster_move_graph.json で自動抽出し、条件ラムダの意味・ステートマシン外のフェーズ移行だけをここで注記する。"),
         new(
             Key: "card_portraits_png",
             Title: "カードポートレート PNG",
